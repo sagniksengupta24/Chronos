@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chronos — Deterministic testing for distributed systems</title>
+<meta name="description" content="Replay a checkout failure, follow a retry across a worker restart, and test the fix. Chronos simulates distributed service models locally.">
+<meta name="theme-color" content="#f8f7f0">
+<link rel="stylesheet" href="site.css?v=2">
+<script src="site.js?v=2" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header><nav class="shell">
+<a class="brand" href="./"><span class="mark"></span>Chronos</a>
+<div class="links"><a href="#workflow">How it works</a><a href="./ChronosBench.html">Benchmarks</a><a href="#guide">CLI guide</a></div>
+<a class="button dark" href="./Chronos-Studio.html">Open Studio <span aria-hidden="true">↗</span></a>
+</nav></header>
+<main id="main">
+<section class="hero shell">
+<div class="intro">
+<div class="label"><i></i> Deterministic simulation</div>
+<h1>One order.<br><em>Two debits.</em></h1>
+<p>A worker crashes after charging a customer. A retry charges them again. Chronos lets you replay the failure and test a fix under the same conditions.</p>
+<div class="actions"><a class="button orange" href="./Chronos-Studio.html">Try the fault lab <span aria-hidden="true">↗</span></a><a class="textlink" href="#guide">Run locally <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure aria-label="Recorded checkout replay comparing two deduplication policies">
+<div class="panelhead"><span class="label"><b aria-hidden="true"></b> Checkout replay</span><span>ORDER-42</span></div>
+<div class="plot">
+<canvas aria-hidden="true"></canvas>
+<div class="marker">Worker crash<small>12 ms</small></div>
+<div class="outcome memory">In memory<strong id="memory">2 debits</strong></div>
+<div class="outcome disk">Durable<strong id="disk">1 debit</strong></div>
+</div>
+<div class="controls">
+<button id="play" type="button"><span aria-hidden="true">↻</span> Replay</button>
+<input type="range" min="0" max="60" value="60" aria-label="Time in checkout replay">
+<output id="clock">60 ms</output>
+</div>
+<figcaption id="event">The durable key survives and blocks the second debit.</figcaption>
+</figure>
+</section>
+<section id="workflow" class="band"><div class="shell">
+<div class="label"><i></i> How it works</div>
+<h2>Turn a failure into a regression test.</h2>
+<div class="steps">
+<section><div class="diagram" aria-hidden="true"><canvas id="scatter"></canvas></div>
+<h3>Find the timing window</h3><p>Vary outages, delayed replies and duplicate messages. Chronos records exactly which events broke your rule.</p></section>
+<section><div class="diagram" aria-hidden="true"><canvas id="reduce"></canvas></div>
+<h3>Remove the noise</h3><p>In the partition example, just two of four faults matter. A lost reply and a worker restart are enough to repeat the charge.</p></section>
+<section><div class="diagram" aria-hidden="true"><canvas id="compare"></canvas></div>
+<h3>Replay the fix</h3><p>Run both policies against the reduced schedule. Save the trace and add the check to CI so the failure stays reproducible.</p></section>
+</div>
+</div></section>
+<section class="shell evidence">
+<div><div class="label"><i></i> Checkout benchmark</div>
+<h2>One million schedules.<br>Three policies.</h2>
+<p>Durable keys stopped duplicate charges. A fourth attempt also cleared the remaining unconfirmed requests within this experiment’s fault windows.</p>
+<a class="textlink" href="./ChronosBench.html">Inspect the benchmark <span aria-hidden="true">↗</span></a></div>
+<div class="results">
+<div class="legend"><span>Confirmed</span><span>Duplicate</span><span>Unconfirmed</span></div>
+<!-- RESULTS -->
+<p>Each row uses the same generated plans. These counts describe the model and its tested bounds.</p>
+</div>
+</section>
+<section class="band" id="guide"><div class="shell guide">
+<div><div class="label"><i></i> CLI guide</div><h2>Replay it locally.</h2>
+<p>Local replay requires <a href="https://github.com/sagniksengupta24/Chronos">repository access</a>, Rust 1.88 and a C toolchain. The first run deliberately returns exit code 1. The final check passes when the durable policy prevents the duplicate.</p>
+<details><summary>What can I run in the browser?</summary><p>Open <a href="./Chronos-Studio.html">Studio</a>, press Home and choose Run branch. Save regression exports the experiment for native replay. Studio runs locally in WebAssembly.</p></details>
+<details><summary>What else can Chronos test?</summary><p>Explore finite protocols, check register histories, audit temporal rules, or compare recovery policies. The 0.9 fleet runs each seed twice and checks that workers agree.</p></details>
+<details><summary>What does a passing run mean?</summary><p>The result applies to the model, schedule and bounds you supplied. A run can remain inconclusive when a request never finishes or exploration reaches its budget.</p></details>
+</div>
+<div class="terminal"><div class="panelhead"><span>Terminal</span><button id="copy" aria-live="polite" type="button">Copy commands</button></div><pre tabindex="0"><code><!-- COMMANDS --></code></pre><div class="success">✓ &nbsp; Expected control result &nbsp;·&nbsp; pass</div></div>
+</div></section>
+</main>
+<footer class="shell"><a class="brand" href="./"><span class="mark"></span>Chronos</a><span>0.9.0-rc.1</span><a href="./Chronos-Studio.html">Studio</a><a href="./ChronosBench.html">Benchmarks</a><a href="#main">Back to top ↑</a></footer>
+</body></html>
