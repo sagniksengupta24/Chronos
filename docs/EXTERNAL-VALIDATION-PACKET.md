@@ -42,3 +42,19 @@ Provide only `examples/partition.json` and the CLI path. Ask the evaluator to:
 - **Public license**: Not yet selected by the repository owner (no license file added automatically).
 - **Security disclosure contact**: To be designated before public distribution.
 - **Code signing / Apple notarization**: Local build is unsigned (`ad-hoc` or linker default); notarization requires an Apple Developer ID certificate.
+
+## Compare replay on two machines
+
+Use the same source archive on each machine. Build with
+`cargo build --locked --release -p chronos-cli` and run
+`python3 tools/replay_matrix.py record --label HOST --out HOST.json`.
+Use a different label on each machine. Pass `--bin` if the build uses a
+separate target directory. Bring both JSON receipts to either matching
+source checkout and run `python3 tools/replay_matrix.py compare HOST-A.json HOST-B.json`.
+
+The comparison requires six verified frozen replays, the branch control,
+and two seeded campaigns with matching results at one, two, and four workers.
+The GitHub Actions workflow runs the same comparison across its Linux and
+macOS runners. Receipts include binary hashes and environment labels for
+reproduction. They are self-reported records. Use them to assess replay
+parity, and use the pilot above to assess independent adoption.

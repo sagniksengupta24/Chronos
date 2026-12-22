@@ -41,6 +41,25 @@ jobs:
       - run: python3 tools/fleet_bench.py --out "$RUNNER_TEMP/fleet-bench"
       - run: python3 tools/sealed_eval.py gate "$RUNNER_TEMP/sealed"
       - run: python3 bench/holdout_eval.py --mode dpor --min-each 120
+      - run: python3 tools/replay_matrix.py record --label "${{ matrix.os }}" --out "runs/replay-${{ matrix.os }}.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chronos-replay-${{ matrix.os }}
+          path: runs/replay-${{ matrix.os }}.json
+          if-no-files-found: error
+  replay-parity:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: chronos-replay-*
+          path: receipts
+          merge-multiple: true
+      - run: python3 tools/replay_matrix.py compare receipts/replay-ubuntu-24.04.json receipts/replay-macos-15.json
   services:
     runs-on: ubuntu-24.04
     steps:
