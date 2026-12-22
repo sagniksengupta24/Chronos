@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronos | Deterministic testing for distributed systems</title>
+<meta name="description" content="Find, shrink, and replay failures in distributed service models with Chronos.">
+<link rel="stylesheet" href="./site.css">
+<a class="skip" href="#guide">Skip to the guide</a>
+<header>
+  <nav class="shell" aria-label="Main navigation">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Chronos</a>
+    <div class="navlinks"><a href="./Chronos-Studio.html">Studio</a>
+      <a href="./ChronosBench.html">Benchmarks</a><a href="#guide">Guide</a></div>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <div class="shell">
+      <div>
+        <p class="release">Version 0.9.0-rc.1</p>
+        <h1 id="headline"><span>Find the failure.</span> <span>Shrink it.</span> <span>Replay the fix.</span></h1>
+        <p>Chronos is a deterministic test lab for distributed service models. Give it a small model, a fault schedule, and an invariant. When an invariant breaks, Chronos can reduce the schedule to a smaller counterexample and save a bundle that re-executes the same trace.</p>
+        <div class="buttons">
+          <a class="button primary" href="./Chronos-Studio.html">Open Chronos Studio</a>
+          <a class="button" href="./ChronosBench.html">Explore benchmarks</a>
+        </div>
+      </div>
+      <figure>
+        <a href="./Chronos-Studio.html"><img src="./chronos-studio.png" width="1440" height="850"
+          alt="Chronos Studio replay shows two debits for the in-memory policy and one for the durable policy."></a>
+        <figcaption>A checkout retry after a worker restart, viewed in Chronos Studio.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="guide shell" id="guide">
+    <article aria-label="Chronos guide"><h2 id="try-it-in-one-minute">Try it in one minute</h2>
+<ol dir="auto">
+<li>Open <strong>Chronos Studio</strong>. The checkout trace shows a worker committing a debit, restarting before the client gets confirmation, and processing the retry as a second debit.</li>
+<li>Compare <strong>In memory</strong> with <strong>Durable</strong> on the same schedule. Once the trace finishes, the durable policy has committed one debit.</li>
+<li>Press <strong>Home</strong>, choose <strong>Run branch</strong>, then <strong>Save regression</strong>. Studio runs the same Rust models in WebAssembly and exports the experiment for native replay.</li>
+</ol>
+<h2 id="make-the-failure-a-regression">Make the failure a regression</h2>
+<p dir="auto">Build the CLI from a source checkout with <a href="https://www.rust-lang.org/tools/install" rel="nofollow">Rust 1.88</a> and a C toolchain. Run these commands from the repository root.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">cargo build --release --locked -p chronos-cli
+chronos=./target/release/chronos
+run_dir=<span class="pl-s"><span class="pl-pds">$(</span>mktemp -d<span class="pl-pds">)</span></span>
+
+<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$chronos</span><span class="pl-pds">"</span></span> run examples/partition.json --out <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$run_dir</span>/original<span class="pl-pds">"</span></span> <span class="pl-k">||</span> <span class="pl-c1">test</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$?</span><span class="pl-pds">"</span></span> -eq 1
+<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$chronos</span><span class="pl-pds">"</span></span> reduce <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$run_dir</span>/original<span class="pl-pds">"</span></span> --out <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$run_dir</span>/reduced<span class="pl-pds">"</span></span>
+<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$chronos</span><span class="pl-pds">"</span></span> replay <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$run_dir</span>/reduced<span class="pl-pds">"</span></span> --verify
+<span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$chronos</span><span class="pl-pds">"</span></span> check <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$run_dir</span>/reduced/scenario.json<span class="pl-pds">"</span></span> --expect at_most_once</pre></div>
+<p dir="auto">The example starts with four faults. The reducer retains the worker-to-client partition and worker outage. Verification re-executes the reduced trace. The final check succeeds when the volatile policy violates <code class="notranslate">at_most_once</code> and the durable control passes.</p>
+<h2 id="choose-a-workflow">Choose a workflow</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>If you need to…</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find a fault schedule and carry it into CI</td>
+<td><code class="notranslate">chronos test</code>, <code class="notranslate">reduce</code>, and <code class="notranslate">check</code>. Use <code class="notranslate">snapshot</code> and <code class="notranslate">fork</code> to investigate alternate outcomes.</td>
+</tr>
+<tr>
+<td>Check a bounded protocol</td>
+<td><code class="notranslate">chronos explore</code> for guarded programs, with examples for Raft, Paxos, and lease fencing. See the <a href="https://github.com/sagniksengupta24/Chronos/blob/main/PROTOCOL.md">protocol semantics</a>.</td>
+</tr>
+<tr>
+<td>Check a recorded history or trace</td>
+<td><code class="notranslate">chronos history</code> for register linearizability and <code class="notranslate">chronos audit</code> for finite temporal properties.</td>
+</tr>
+<tr>
+<td>Compare recovery policies on identical inputs</td>
+<td><code class="notranslate">chronos recover</code> compares three-attempt, four-attempt, and durable-deduplication configurations. See the <a href="https://github.com/sagniksengupta24/Chronos/blob/main/docs/RC08.md">recovery design</a>.</td>
+</tr>
+<tr>
+<td>Replicate seeded campaigns across workers</td>
+<td>The <a href="https://github.com/sagniksengupta24/Chronos/blob/main/docs/FLEET.md">0.9 fleet</a> uses durable SQLite leases and compares two replica receipts per seed. Its qualification kills and restarts real local processes.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2 id="what-has-been-verified">What has been verified</h2>
+<ul dir="auto">
+<li>Linux x86-64 and macOS ARM64 hosted runners matched <strong>six frozen traces</strong>, a saved branch, and <strong>two campaigns</strong> at one, two, and four workers.</li>
+<li>In the recorded <strong>one-million-plan</strong> checkout campaign, the volatile policy produced 495,306 duplicate debits. Durable deduplication eliminated duplicates. With three attempts, 5,222 schedules still lacked confirmation. The four-attempt control completed all plans within the tested fault windows.</li>
+<li>Local service tests cover PostgreSQL, gRPC/Redis, and HTTP/SQLite. The replicated fleet passed 16 crash, restart, and integrity checks in the local gate.</li>
+</ul>
+<p dir="auto"><a href="https://github.com/sagniksengupta24/Chronos/actions/runs/51161187848">Hosted verification</a> · <a href="https://github.com/sagniksengupta24/Chronos/blob/main/docs/BENCHMARK-METHODOLOGY.md">Benchmark methodology</a> · <a href="https://github.com/sagniksengupta24/Chronos/blob/main/docs/CHALLENGE.md">Independent evaluation procedure</a></p>
+<p dir="auto">Chronos tests explicit service models and bounded concurrent programs. Live adapters exercise selected real service contracts. Physical multi-host fleet behavior and independent developer adoption remain open validation work. The project is at <strong>0.9.0-rc.1</strong> and retains the <strong>0.3.0</strong> engine identity for frozen bundle compatibility.</p>
+<p dir="auto"><a href="https://github.com/sagniksengupta24/Chronos/blob/main/docs/INSTALLATION.md">Installation</a> · <a href="https://github.com/sagniksengupta24/Chronos/blob/main/docs/SDK-GUIDE.md">Rust SDK</a> · <a href="https://github.com/sagniksengupta24/Chronos/blob/main/vscode/README.md">VS Code</a> · <a href="https://github.com/sagniksengupta24/Chronos/blob/main/SECURITY.md">Trust model</a></p></article>
+    <aside aria-labelledby="contents">
+      <h2 id="contents">On this page</h2>
+      <a href="#try-it-in-one-minute">Try it in one minute</a><a href="#make-the-failure-a-regression">Make the failure a regression</a><a href="#choose-a-workflow">Choose a workflow</a><a href="#what-has-been-verified">What has been verified</a>
+      <p>Studio and Benchmarks run in the browser. Source and engineering documents require repository access.</p>
+    </aside>
+  </div>
+</main>
+<footer><div class="shell"><span>Chronos · 0.9.0-rc.1</span><a href="https://github.com/sagniksengupta24/Chronos">GitHub repository</a></div></footer>
+</html>
