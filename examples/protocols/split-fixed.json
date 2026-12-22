@@ -1,0 +1,57 @@
+{
+  "name": "split-fixed",
+  "initial": {
+    "link": 1,
+    "promoted": 0,
+    "east": 0,
+    "west": 0
+  },
+  "processes": {
+    "network": [
+      {
+        "name": "partition",
+        "set": {
+          "link": 0
+        }
+      },
+      {
+        "name": "promote",
+        "set": {
+          "promoted": 1
+        }
+      }
+    ],
+    "old leader": [
+      {
+        "name": "accept after split",
+        "set": {
+          "east": 1
+        },
+        "wait": {
+          "promoted": 1
+        },
+        "when": {
+          "link": 1
+        }
+      }
+    ],
+    "new leader": [
+      {
+        "name": "accept",
+        "set": {
+          "west": 1
+        },
+        "wait": {
+          "promoted": 1
+        }
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "east": 1,
+      "west": 1
+    }
+  ],
+  "finish": {}
+}

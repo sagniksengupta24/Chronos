@@ -1,0 +1,58 @@
+{
+  "name": "incident-21-bad",
+  "initial": {
+    "ack": 0,
+    "down": 0,
+    "mirror": 0,
+    "primary": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "publish",
+        "set": {
+          "primary": 1
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "ack",
+        "set": {
+          "ack": 1
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "crash",
+        "set": {
+          "primary": 0,
+          "down": 1
+        },
+        "wait": {},
+        "when": {}
+      }
+    ],
+    "b": [
+      {
+        "name": "replicate",
+        "set": {
+          "mirror": "primary"
+        },
+        "wait": {
+          "primary": 1
+        },
+        "when": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "ack": 1,
+      "down": 1,
+      "mirror": 0
+    }
+  ],
+  "finish": {}
+}

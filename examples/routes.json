@@ -1,0 +1,7 @@
+{
+ "schema":"chronos.scenario/1","model":"routes/1","request_id":"batch-7","amount":20,"policy":"volatile",
+ "routes":[["gateway","cart","east"],["gateway","ads","west"],["edge","cart","east"],["gateway","west"]],
+ "horizon_ms":150,"max_events":100,
+ "faults":[{"id":"retry","kind":"duplicate","kind_of_message":"hop2","attempt":1,"after_ms":8},
+ {"kind":"node_outage","actor":"east","id":"recycle","start_ms":4,"end_ms":9}]
+}

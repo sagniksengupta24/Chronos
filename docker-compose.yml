@@ -1,0 +1,52 @@
+# Local multi-container verification stack for Chronos.
+# Uses an isolated internal Docker network (no published host ports).
+services:
+  chronos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: chronos-local:rc
+    command: ["check", "examples/retry.json", "--expect", "at_most_once"]
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - chronos-internal
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${CHRONOS_PG_PASSWORD:-chronos-local-dev}
+      POSTGRES_DB: chronos
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d chronos"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - chronos-internal
+
+  redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --requirepass
+      - ${CHRONOS_REDIS_PASSWORD:-chronos-local-dev}
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$CHRONOS_REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    environment:
+      CHRONOS_REDIS_PASSWORD: ${CHRONOS_REDIS_PASSWORD:-chronos-local-dev}
+    networks:
+      - chronos-internal
+
+networks:
+  chronos-internal:
+    internal: true

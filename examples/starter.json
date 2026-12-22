@@ -1,0 +1,13 @@
+{
+  "schema": "chronos.scenario/1",
+  "model": "checkout/1",
+  "policy": "volatile",
+  "request_id": "order-42",
+  "amount": 700,
+  "max_events": 64,
+  "horizon_ms": 180,
+  "faults": [
+    {"id": "noise", "kind": "drop_ack", "attempt": 3},
+    {"id": "restart", "kind": "outage", "start_ms": 12, "end_ms": 25}
+  ]
+}

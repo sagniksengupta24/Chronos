@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+runs/
+__pycache__/
+.DS_Store
+.env
+
+.venv/
+.ruff_cache/

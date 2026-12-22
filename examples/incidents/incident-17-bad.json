@@ -1,0 +1,59 @@
+{
+  "name": "incident-17-bad",
+  "initial": {
+    "a": 0,
+    "b": 0,
+    "first": 0,
+    "recovered": 0,
+    "second": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "append A",
+        "set": {
+          "a": 1
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "append B",
+        "set": {
+          "b": 1
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "recover",
+        "set": {
+          "recovered": 1,
+          "a": 0
+        },
+        "wait": {},
+        "when": {}
+      }
+    ],
+    "b": [
+      {
+        "name": "read suffix",
+        "set": {
+          "first": "a",
+          "second": "b"
+        },
+        "wait": {
+          "recovered": 1
+        },
+        "when": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "first": 0,
+      "second": 1
+    }
+  ],
+  "finish": {}
+}

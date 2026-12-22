@@ -1,0 +1,56 @@
+{
+  "name": "increment-bad",
+  "initial": {
+    "counter": 0,
+    "a": 0,
+    "b": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "read",
+        "set": {
+          "a": "counter"
+        }
+      },
+      {
+        "name": "compute",
+        "set": {},
+        "add": {
+          "a": 1
+        }
+      },
+      {
+        "name": "publish",
+        "set": {
+          "counter": "a"
+        }
+      }
+    ],
+    "b": [
+      {
+        "name": "read",
+        "set": {
+          "b": "counter"
+        }
+      },
+      {
+        "name": "compute",
+        "set": {},
+        "add": {
+          "b": 1
+        }
+      },
+      {
+        "name": "publish",
+        "set": {
+          "counter": "b"
+        }
+      }
+    ]
+  },
+  "forbidden": [],
+  "finish": {
+    "counter": 2
+  }
+}

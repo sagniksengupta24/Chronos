@@ -1,0 +1,57 @@
+{
+  "events": "69700e0354715da4abca971bf3e73940b7d7783887d068a6418297f3a688ad13",
+  "batches": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  ],
+  "results": [
+    {
+      "service": "axum_http_sqlite",
+      "mode": "raw",
+      "stored": 16
+    },
+    {
+      "service": "postgresql",
+      "mode": "raw",
+      "stored": 16
+    },
+    {
+      "service": "grpc_redis",
+      "mode": "raw",
+      "stored": 16
+    },
+    {
+      "service": "axum_http_sqlite",
+      "mode": "durable",
+      "stored": 8
+    },
+    {
+      "service": "postgresql",
+      "mode": "durable",
+      "stored": 8
+    },
+    {
+      "service": "grpc_redis",
+      "mode": "durable",
+      "stored": 8
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "incident-18-fixed",
+  "initial": {
+    "primary": 0,
+    "r1": 0,
+    "r2": 0,
+    "secondary": 0,
+    "done": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "commit",
+        "set": {
+          "primary": 1
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "replicate",
+        "set": {
+          "secondary": "primary"
+        },
+        "wait": {},
+        "when": {}
+      }
+    ],
+    "b": [
+      {
+        "name": "read primary",
+        "set": {
+          "r1": "primary"
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "read secondary",
+        "set": {
+          "r2": "secondary",
+          "done": 1
+        },
+        "wait": {
+          "secondary": 1
+        },
+        "when": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "r1": 1,
+      "r2": 0,
+      "done": 1
+    }
+  ],
+  "finish": {}
+}

@@ -1,0 +1,50 @@
+{
+  "name": "incident-22-fixed",
+  "initial": {
+    "committed": 0,
+    "read_ts": 0,
+    "stale": 0,
+    "ts": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "timestamp write",
+        "set": {
+          "ts": 2,
+          "committed": 1
+        },
+        "wait": {},
+        "when": {}
+      }
+    ],
+    "b": [
+      {
+        "name": "pick timestamp",
+        "set": {
+          "read_ts": "ts"
+        },
+        "wait": {
+          "committed": 1
+        },
+        "when": {}
+      },
+      {
+        "name": "return old",
+        "set": {
+          "stale": 1
+        },
+        "wait": {},
+        "when": {
+          "read_ts": 1
+        }
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "stale": 1
+    }
+  ],
+  "finish": {}
+}

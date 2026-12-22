@@ -1,0 +1,116 @@
+{
+  "name": "v2-two-phase-abort-recovery-fixed",
+  "initial": {
+    "voteA": 0,
+    "voteB": 0,
+    "logA": 0,
+    "logB": 0,
+    "coordLog": 0,
+    "decision": 0,
+    "up": 1,
+    "outA": 0,
+    "outB": 0
+  },
+  "processes": {
+    "A": [
+      {
+        "name": "prepare_A_yes",
+        "set": {
+          "voteA": 1,
+          "logA": 1
+        },
+        "when": {
+          "voteA": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "apply_decision_A",
+        "set": {
+          "outA": "decision"
+        },
+        "when": {},
+        "wait": {
+          "decision": 1
+        }
+      },
+      {
+        "name": "recover_A_after_coord_loss",
+        "set": {
+          "outA": "coordLog"
+        },
+        "when": {
+          "up": 0,
+          "logA": 1
+        },
+        "wait": {}
+      }
+    ],
+    "B": [
+      {
+        "name": "prepare_B_yes",
+        "set": {
+          "voteB": 1,
+          "logB": 1
+        },
+        "when": {
+          "voteB": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "apply_decision_B",
+        "set": {
+          "outB": "decision"
+        },
+        "when": {},
+        "wait": {
+          "decision": 1
+        }
+      },
+      {
+        "name": "recover_B_after_coord_loss",
+        "set": {
+          "outB": "coordLog"
+        },
+        "when": {
+          "up": 0,
+          "logB": 1
+        },
+        "wait": {}
+      }
+    ],
+    "coordinator": [
+      {
+        "name": "durable_log_commit",
+        "set": {
+          "coordLog": 1,
+          "decision": 1
+        },
+        "when": {},
+        "wait": {
+          "voteA": 1,
+          "voteB": 1
+        }
+      },
+      {
+        "name": "coord_crash",
+        "set": {
+          "up": 0
+        },
+        "when": {},
+        "wait": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "outA": 1,
+      "outB": 2
+    },
+    {
+      "outA": 2,
+      "outB": 1
+    }
+  ]
+}

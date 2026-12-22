@@ -1,0 +1,304 @@
+{
+  "name": "paxos-slot-bad",
+  "initial": {
+    "promise0": 0,
+    "value0": 0,
+    "ackA0": 0,
+    "ackB0": 0,
+    "okA0": 0,
+    "okB0": 0,
+    "promise1": 0,
+    "value1": 0,
+    "ackA1": 0,
+    "ackB1": 0,
+    "okA1": 0,
+    "okB1": 0,
+    "promise2": 0,
+    "value2": 0,
+    "ackA2": 0,
+    "ackB2": 0,
+    "okA2": 0,
+    "okB2": 0,
+    "chosenA": 0,
+    "chosenB": 0,
+    "vB": 2,
+    "readyA": 0,
+    "readyB": 0
+  },
+  "processes": {
+    "A": [
+      {
+        "name": "prepare 0",
+        "set": {
+          "promise0": 1,
+          "okA0": 1
+        },
+        "when": {
+          "promise0": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "prepare 1",
+        "set": {
+          "promise1": 1,
+          "okA1": 1
+        },
+        "when": {
+          "promise1": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "prepare 2",
+        "set": {
+          "promise2": 1,
+          "okA2": 1
+        },
+        "when": {
+          "promise2": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "prepare quorum 01",
+        "set": {
+          "readyA": 1
+        },
+        "when": {
+          "okA0": 1,
+          "okA1": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "prepare quorum 02",
+        "set": {
+          "readyA": 1
+        },
+        "when": {
+          "okA0": 1,
+          "okA2": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "prepare quorum 12",
+        "set": {
+          "readyA": 1
+        },
+        "when": {
+          "okA1": 1,
+          "okA2": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "accept 0",
+        "set": {
+          "value0": 1,
+          "ackA0": 1
+        },
+        "when": {
+          "readyA": 1,
+          "promise0": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "accept 1",
+        "set": {
+          "value1": 1,
+          "ackA1": 1
+        },
+        "when": {
+          "readyA": 1,
+          "promise1": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "accept 2",
+        "set": {
+          "value2": 1,
+          "ackA2": 1
+        },
+        "when": {
+          "readyA": 1,
+          "promise2": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "learn 01",
+        "set": {
+          "chosenA": 1
+        },
+        "when": {
+          "ackA0": 1,
+          "ackA1": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "learn 02",
+        "set": {
+          "chosenA": 1
+        },
+        "when": {
+          "ackA0": 1,
+          "ackA2": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "learn 12",
+        "set": {
+          "chosenA": 1
+        },
+        "when": {
+          "ackA1": 1,
+          "ackA2": 1
+        },
+        "wait": {}
+      }
+    ],
+    "B": [
+      {
+        "name": "prepare 0",
+        "set": {
+          "promise0": 2,
+          "okB0": 1
+        },
+        "when": {},
+        "wait": {}
+      },
+      {
+        "name": "prepare 1",
+        "set": {
+          "promise1": 2,
+          "okB1": 1
+        },
+        "when": {},
+        "wait": {}
+      },
+      {
+        "name": "prepare 2",
+        "set": {
+          "promise2": 2,
+          "okB2": 1
+        },
+        "when": {},
+        "wait": {}
+      },
+      {
+        "name": "prepare quorum 01",
+        "set": {
+          "readyB": 1
+        },
+        "when": {
+          "okB0": 1,
+          "okB1": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "prepare quorum 02",
+        "set": {
+          "readyB": 1
+        },
+        "when": {
+          "okB0": 1,
+          "okB2": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "prepare quorum 12",
+        "set": {
+          "readyB": 1
+        },
+        "when": {
+          "okB1": 1,
+          "okB2": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "accept 0",
+        "set": {
+          "value0": "vB",
+          "ackB0": 1
+        },
+        "when": {
+          "readyB": 1,
+          "promise0": 2
+        },
+        "wait": {}
+      },
+      {
+        "name": "accept 1",
+        "set": {
+          "value1": "vB",
+          "ackB1": 1
+        },
+        "when": {
+          "readyB": 1,
+          "promise1": 2
+        },
+        "wait": {}
+      },
+      {
+        "name": "accept 2",
+        "set": {
+          "value2": "vB",
+          "ackB2": 1
+        },
+        "when": {
+          "readyB": 1,
+          "promise2": 2
+        },
+        "wait": {}
+      },
+      {
+        "name": "learn 01",
+        "set": {
+          "chosenB": "vB"
+        },
+        "when": {
+          "ackB0": 1,
+          "ackB1": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "learn 02",
+        "set": {
+          "chosenB": "vB"
+        },
+        "when": {
+          "ackB0": 1,
+          "ackB2": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "learn 12",
+        "set": {
+          "chosenB": "vB"
+        },
+        "when": {
+          "ackB1": 1,
+          "ackB2": 1
+        },
+        "wait": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "chosenA": 1,
+      "chosenB": 2
+    }
+  ]
+}

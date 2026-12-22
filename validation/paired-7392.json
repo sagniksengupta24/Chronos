@@ -1,0 +1,69 @@
+{
+  "distinct_active_subsets_volatile": 9763,
+  "durable": {
+    "inconclusive": 77,
+    "pass": 9923
+  },
+  "durable_v2": {
+    "pass": 10000
+  },
+  "first_unconfirmed": {
+    "last": 120,
+    "reason": "unconfirmed",
+    "scenario": {
+      "amount": 700,
+      "faults": [
+        {
+          "end_ms": 91,
+          "id": "restart",
+          "kind": "outage",
+          "start_ms": 67
+        },
+        {
+          "attempt": 1,
+          "extra_ms": 11,
+          "id": "lag",
+          "kind": "delay",
+          "kind_of_message": "ack"
+        },
+        {
+          "after_ms": 16,
+          "attempt": 1,
+          "id": "copy",
+          "kind": "duplicate",
+          "kind_of_message": "receive"
+        },
+        {
+          "end_ms": 65,
+          "from": "worker",
+          "id": "link",
+          "kind": "partition",
+          "start_ms": 15,
+          "to": "client"
+        }
+      ],
+      "horizon_ms": 180,
+      "max_events": 64,
+      "model": "checkout/1",
+      "policy": "durable",
+      "request_id": "order-42",
+      "schema": "chronos.scenario/1"
+    }
+  },
+  "generation_policy": "volatile",
+  "ordered_plan_digest": "d84a79c4431f0fb22ef097cbc47ba6453e54a402b13f97ed07430c2519e774b3",
+  "plans_with_unused_faults_volatile": 4999,
+  "volatile": {
+    "cases": 10000,
+    "corpus_size": 11,
+    "feature_count": 31,
+    "generator": "guided-v2",
+    "inconclusive": 77,
+    "model": "checkout/1",
+    "passed": 4930,
+    "policy": "volatile",
+    "seed": "7392",
+    "unique_plans": 10000,
+    "violations": 4993
+  }
+}

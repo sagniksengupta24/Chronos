@@ -1,0 +1,47 @@
+{
+  "name": "incident-19-bad",
+  "initial": {
+    "epoch": 0,
+    "replaced": 0,
+    "stale": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "acquire",
+        "set": {
+          "epoch": 1
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "send delayed",
+        "set": {
+          "stale": "replaced"
+        },
+        "wait": {},
+        "when": {}
+      }
+    ],
+    "b": [
+      {
+        "name": "fence",
+        "set": {
+          "epoch": 2,
+          "replaced": 1
+        },
+        "wait": {
+          "epoch": 1
+        },
+        "when": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "stale": 1
+    }
+  ],
+  "finish": {}
+}

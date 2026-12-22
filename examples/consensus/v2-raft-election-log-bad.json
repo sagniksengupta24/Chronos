@@ -1,0 +1,194 @@
+{
+  "name": "v2-raft-election-log-bad",
+  "initial": {
+    "voteT1C": 0,
+    "termC": 0,
+    "voteT2C": 0,
+    "leaderA": 0,
+    "leaderA2": 0,
+    "leaderB": 0,
+    "logA": 0,
+    "logA2": 0,
+    "logB": 0,
+    "hasLogB": 0,
+    "logC": 0,
+    "ackA": 0,
+    "ackB": 0,
+    "commitA": 0,
+    "commitB": 0,
+    "valB": 2,
+    "restarted": 0
+  },
+  "processes": {
+    "A": [
+      {
+        "name": "request_vote_t1_at_C",
+        "set": {
+          "voteT1C": 1,
+          "termC": 1
+        },
+        "when": {
+          "voteT1C": 0,
+          "termC": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "become_leader_A_t1",
+        "set": {
+          "leaderA": 1
+        },
+        "when": {
+          "voteT1C": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "append_entry_A_t1",
+        "set": {
+          "logA": 1
+        },
+        "when": {
+          "leaderA": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "replicate_to_C_t1",
+        "set": {
+          "logC": 1,
+          "ackA": 1
+        },
+        "when": {
+          "leaderA": 1,
+          "termC": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "commit_A_t1",
+        "set": {
+          "commitA": 1
+        },
+        "when": {
+          "logA": 1,
+          "ackA": 1
+        },
+        "wait": {}
+      }
+    ],
+    "A2": [
+      {
+        "name": "request_vote_t1_A2_at_C",
+        "set": {
+          "voteT1C": 2,
+          "termC": 1
+        },
+        "when": {
+          "voteT1C": 0,
+          "termC": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "become_leader_A2_t1",
+        "set": {
+          "leaderA2": 1
+        },
+        "when": {
+          "voteT1C": 2
+        },
+        "wait": {}
+      },
+      {
+        "name": "append_entry_A2_t1",
+        "set": {
+          "logA2": 3
+        },
+        "when": {
+          "leaderA2": 1
+        },
+        "wait": {}
+      }
+    ],
+    "B": [
+      {
+        "name": "request_vote_t2_at_C",
+        "set": {
+          "voteT2C": 1,
+          "termC": 2
+        },
+        "when": {
+          "voteT2C": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "become_leader_B_t2",
+        "set": {
+          "leaderB": 1
+        },
+        "when": {
+          "voteT2C": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "append_entry_B_t2",
+        "set": {
+          "logB": "valB",
+          "hasLogB": 1
+        },
+        "when": {
+          "leaderB": 1
+        },
+        "wait": {}
+      },
+      {
+        "name": "replicate_to_C_t2",
+        "set": {
+          "logC": "valB",
+          "ackB": 1
+        },
+        "when": {
+          "leaderB": 1,
+          "termC": 2
+        },
+        "wait": {}
+      },
+      {
+        "name": "commit_B_t2",
+        "set": {
+          "commitB": "valB"
+        },
+        "when": {
+          "hasLogB": 1,
+          "ackB": 1
+        },
+        "wait": {}
+      }
+    ],
+    "C": [
+      {
+        "name": "crash_and_recover_C",
+        "set": {
+          "restarted": 1,
+          "voteT1C": 0,
+          "termC": 0
+        },
+        "when": {},
+        "wait": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "leaderA": 1,
+      "leaderA2": 1
+    },
+    {
+      "commitA": 1,
+      "commitB": 2
+    }
+  ]
+}

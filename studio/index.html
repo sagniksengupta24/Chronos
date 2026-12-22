@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data:">
+<title>Chronos Studio · Local simulator</title>
+<style>
+:root{--ink:#1c2924;--muted:#606d65;--line:#dedfd6;--paper:#f6f6ef;--panel:#fffefa;--hot:#ff632d;--rust:#aa3611;--green:#10634b;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}main{width:min(1380px,94%);margin:auto}button,select,input{font:inherit;color:inherit;accent-color:var(--hot);cursor:pointer}button,select{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-height:40px;font-size:14px;font-weight:550}button:hover,select:hover{border-color:#8d9c91}button:disabled{opacity:.4}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #128060;outline-offset:2px}button.dark,.dark{background:var(--ink);color:white}header,.flex,.controls,nav,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between,header{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid #d6d9cc}header strong{font-size:21px;letter-spacing:-.8px}header span{font-weight:400;color:var(--muted)}.mark{width:33px;height:33px;border:7px solid var(--hot);border-radius:50%;display:inline-block;position:relative}.mark:after{content:'';position:absolute;width:20px;height:5px;background:var(--paper);top:2px;left:7px;transform:rotate(-38deg)}.label,small,code,time{font:12px/1.45 var(--mono);font-variant-numeric:tabular-nums}.label{font-weight:650;font-size:11px;letter-spacing:1.15px;text-transform:uppercase;color:var(--muted)}.offline{display:inline-flex;align-items:center;gap:7px}.offline:before{content:'';background:#298763;border-radius:50%;width:7px;height:7px}.tabs{gap:4px;background:#e9ebe2;border-radius:11px;padding:4px}.tabs button{border:0;background:transparent;color:#49564e;padding:7px 14px;min-height:32px}.tabs button.on{background:white;box-shadow:0 1px 4px #18251917;color:var(--ink)}h1{font-size:clamp(33px,4vw,57px);font-weight:560;letter-spacing:-.055em;line-height:1.06;margin:7px 0}h2{font-size:18px;letter-spacing:-.5px;margin:0;font-weight:600}p{margin:5px 0;color:var(--muted)}.intro{padding:26px 0 22px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,26%);gap:16px;align-items:start}section,aside,article{border:1px solid var(--line);background:var(--panel);border-radius:16px;min-width:0}section,aside{padding:20px}article{padding:17px 20px}aside{display:grid;gap:16px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.value{font:550 36px/1.4 var(--mono);letter-spacing:-2.5px}.pill{font:600 11px var(--mono);padding:6px 9px;border-radius:6px;background:#eeefe9;letter-spacing:.5px}.pass{color:var(--green);background:#e2f2e9}.violation{color:var(--rust);background:#ffebdf}.inconclusive{color:#7e5709;background:#fff0c7}.orange{color:var(--rust)}.sep{border-top:1px solid var(--line);padding-top:14px}.controls{margin-top:10px}.controls button{padding:6px 11px}.controls input{flex:1;min-width:60px;width:100%;height:30px}.controls time{font-weight:bold;min-width:50px;text-align:center}#graph{overflow:auto;margin:10px 0 0}svg{display:block;min-width:595px;width:100%;font:12px var(--mono);color:var(--muted)}svg g[role]{cursor:pointer}svg g[role]:hover circle{stroke:#ff632d;stroke-width:4}.key{display:flex;justify-content:space-between;align-items:center;gap:8px}.key b{font:600 13px var(--mono)}.box{background:#f3f4ec;border-radius:10px;padding:12px;overflow-wrap:anywhere}.box p{font-size:14px}.ev{width:100%;display:grid;grid-template-columns:75px 1fr 1fr;align-items:center;gap:8px;border:0;border-bottom:1px solid #e8e9e0;text-align:left;border-radius:0;padding:10px;font-weight:400}.ev.active{background:#fff0e4;box-shadow:inset 3px 0 var(--hot)}.ev:hover{background:#f4f4ed}.log{margin-top:14px}#list{max-height:390px;overflow:auto}.fields{display:grid;gap:14px}.fields label{font-size:14px;font-weight:510}.fields input[type=range]{display:block;width:100%;margin:8px 0}.fields output{float:right;font:13px var(--mono)}.fields input[type=number]{width:95px;border:1px solid var(--line);border-radius:6px;padding:5px;background:#fff}.fields button{flex:1}summary{cursor:pointer;font-weight:550}pre{font:12px/1.6 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;max-height:330px;overflow:auto}#matrix{overflow:auto}.grid{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;min-width:760px;margin:17px 0}.grid button{min-height:20px;aspect-ratio:1;padding:0;border-radius:4px;border:0;background:#dcece2;color:#366a54;font-size:11px}.grid button.fail{background:var(--hot);color:#291208}.grid button:hover{outline:2px solid #212921}.grid small{text-align:center;font-size:10px}footer{color:var(--muted);padding:24px 0;font:12px var(--mono)}[hidden]{display:none!important}#why{overflow-wrap:anywhere}#jump{color:var(--rust)}.mini{font:12px var(--mono);min-height:28px;padding:4px 8px}.notice{color:var(--rust)}.muted{color:var(--muted)}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.layout>div{min-width:0}aside{grid-template-columns:1fr 1fr}aside>div{min-width:0}header .offline{display:none}}
+@media(max-width:620px){header{padding:12px 0}header .tabs{width:100%}.tabs button{flex:auto}section,aside,article{padding:13px}.intro{padding:18px 0}.layout{gap:12px}aside{grid-template-columns:1fr}.cards{gap:8px}.value{font-size:27px}.ev{grid-template-columns:44px 1fr 1fr;font-size:12px;padding:9px 4px}.ev time{font-size:10px}.controls{gap:5px}#jump{width:100%}article small{font-size:11px}.label{font-size:10px}#graph{margin-right:-12px}button{min-height:42px}.cards .flex{gap:4px}h2{font-size:16px}}
+#mobileLab:not(:empty){background:var(--panel);padding:16px;border-radius:14px;margin-bottom:16px}
+#mobileLab .fields{grid-template-columns:1fr 1fr;gap:10px}
+#mobileLab .fields>*{min-width:0}
+#mobileLab .fields .flex,#mobileLab .fields small{grid-column:1/-1}
+@media(max-width:620px){.cards .flex{display:grid;gap:6px}.pill{width:max-content}.cards .value{font-size:clamp(19px,5vw,26px)}.value{overflow-wrap:anywhere}#mobileLab .fields{font-size:12px}#mobileLab .fields label{font-size:12px}#mobileLab .key{display:block}#mobileLab .key input{display:block}form input{max-width:100%}}
+
+#network{display:flex;gap:12px;overflow:auto;padding:14px 0}
+#network button{position:relative;border-radius:14px;padding:12px 18px;background:#f5f6ef;text-align:left;min-width:106px;max-width:230px;overflow-wrap:anywhere;flex:1 0 auto}
+#network button.active{border-color:#286648;background:#e3f0df}
+#network button.down{background:#ffecdd;color:#933816}
+#network button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#39704e;margin-right:8px}
+#network button.down::before{background:#d8542c}
+#network small{display:block}
+#network button.active::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:#ff6c34;animation:arrive .45s ease-out}
+@keyframes arrive{from{transform:scaleX(.02);transform-origin:left}}
+#edges,#chain,#shelf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#edges button,#chain button{font:12px var(--mono);padding:6px 9px}
+#edges button.blocked{background:#ffe2cf;color:#8c3816;text-decoration:line-through}
+#chain .highlight{background:#245842;color:white}
+#differences{font-family:var(--mono);font-size:13px}
+#shelf button{font-size:12px;white-space:normal}
+#trialLog>div{animation:arrive .3s ease-out backwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main>
+<header><div class="flex"><i class="mark"></i><strong>Chronos <span>Studio</span></strong></div>
+<nav class="tabs"><button id="replay" class="on">Replay</button><button id="lab">Fault lab</button><button id="matrixTab">Timing matrix</button></nav>
+<div class="offline label" id="mode">Offline report</div></header>
+<div class="flex between intro"><div><div class="label" id="eyebrow"></div><h1 id="title"></h1><p id="sub"></p></div><div class="flex"><select id="model" aria-label="Scenario"></select><button id="download">↓ Scenario</button></div></div>
+<section id="matrix" hidden><div class="flex between"><h2>Checkout · 800 schedules</h2><span class="label">40 start times × 10 durations × 2 policies</span></div><p>Columns show crash time in milliseconds. Rows show outages lasting 1–10 ms, shortest first. Select a cell to run that schedule.</p><div id="grids"></div><p id="hover"></p></section>
+<div id="mobileLab"></div><div class="layout" id="workspace">
+<div>
+<div class="cards"><article id="bad"></article><article id="good"></article></div>
+<section><div class="flex between"><h2>Event timeline</h2><div class="tabs"><button id="left" class="on">In memory</button><button id="right">Durable</button></div></div>
+<div id="network"></div><div id="edges"></div><div id="graph"></div>
+<details id="causality"><summary>Dependency trail &amp; logical clock</summary>
+<div id="chain"></div><div class="muted" id="clockVector"></div>
+<small>Follow the message parents and previous actor writes. The clock counts local events and merges message histories.</small></details>
+<div class="controls sep"><button id="prev" aria-label="Previous event">←</button><button class="dark" id="play">Play</button><button id="next" aria-label="Next event">→</button><input type="range" id="seek" min="0" aria-label="Event cursor"><time id="clock"></time><button id="jump">First violation</button></div>
+</section>
+<section id="timeTravel" class="log" hidden>
+<div class="flex between"><h2>Fork at this event</h2><small id="anchor"></small></div>
+<p id="forkHelp"></p><div class="controls" id="forkControls">
+<select id="pending" aria-label="Pending event" style="max-width:100%"></select>
+<label>Delay <input type="number" id="shift" required value="17" min="1" max="100" style="width:65px;padding:4px"> ms</label>
+<button id="fork" class="dark">Run branch</button></div>
+<div id="branches"></div>
+<details id="saved"><summary>Local regression library</summary><p class="muted" id="storageNote">Pin a branch to reopen its experiment in this browser.</p><div id="shelf"></div></details></section>
+<section class="log"><div class="flex between"><h2>Execution log</h2><small id="count"></small></div>
+<div class="ev label"><span>Time</span><span>In memory</span><span>Durable</span></div><div id="list"></div></section>
+</div>
+<aside>
+<div id="builder" hidden><div class="flex between"><h2>Fault lab</h2><small>Rust / WASM</small></div>
+<form class="fields" id="params">
+<label>Crash at <output id="oStart"></output><input type="range" id="start" min="0" max="55" value="12"></label>
+<label>Outage length <output id="oDuration"></output><input type="range" id="duration" min="0" max="35" value="13"></label>
+<label>First delivery delay <output id="oDelay"></output><input type="range" id="delay" min="0" max="30" value="0"></label>
+<label>Duplicate after <output id="oDuplicate"></output><input type="range" id="duplicate" min="0" max="40" value="0"></label>
+<label class="key">Units <input type="number" id="amount" min="1" max="1000000000" value="700" required></label>
+<label><input id="loss" type="checkbox"> Drop first acknowledgement</label>
+<div class="flex"><button type="button" id="reset">Reset</button><button class="dark">Run both →</button></div><button id="shrink" type="button">Minimize failure</button><small id="msg" role="status"></small><div id="trialLog"></div></form></div>
+<div><div class="flex between"><h2>Inspector</h2><code id="eventId"></code></div><div id="why" class="box" style="margin:14px 0" aria-live="polite"></div><div id="details"></div></div>
+<div class="sep"><div class="label">Fault activation · full run</div><div id="activity"></div></div>
+<div class="sep"><div class="label">State changes</div><div id="state"></div></div><div class="sep"><div class="label">In memory → Durable</div><div id="differences"></div></div>
+<div class="sep"><div class="label">Scheduled effects</div><div id="effects"></div></div>
+<div class="sep"><details><summary>Event evidence</summary><pre id="raw"></pre></details><details><summary>Resolved scenario</summary><pre id="source"></pre></details></div>
+</aside></div>
+<footer class="flex between"><span>CHRONOS / 0.3.0 · Synthetic data · Offline</span><span>← → Step &nbsp; Home / End &nbsp; Space Play</span></footer>
+</main>
+<script>
+'use strict';
+const dataset=/*DATA*/null, binary='__CHRONOS_WASM__';
+const $=id=>document.getElementById(id);
+if(!dataset){document.querySelector('main').textContent='Run chronos demo to generate Studio with recorded traces.';throw Error('Missing embedded report')}
+let api, pair, index=0, side='left', pos=0, rows=[], timer, tab='replay';
+const labels=['Checkout','Queue worker'],keys=['start','duration','delay','duplicate'];
+function node(tag,txt,cls){const el=document.createElement(tag);el.textContent=txt;if(cls)el.className=cls;return el}
+function info(el,k,v){let row=node('div','','key');row.append(node('span',k,'muted'),typeof v==='string'?node('b',v):v);el.append(row)}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function failIndex(){return rows.findIndex(r=>r.left?.failure||r.right?.failure)}
+function load(p){
+ stop();pair=p;$('branches').replaceChildren();
+ if(api&&dataset.pairs.includes(p))api.simulate(index,12,13,p.scenario.amount,0,0,0);$('shrink').disabled=p.left.status!=='violation';let set=new Map;
+ for(let s of ['left','right']){
+ let counts=new Map;
+ for(const e of p[s].events){
+ const i=e.input, k=[i.ms,i.actor,i.event,i.attempt].join('/'),n=counts.get(k)||0;counts.set(k,n+1);
+ const id=k+'#'+n;let entry=set.get(id)||{ms:i.ms};entry[s]=e;set.set(id,entry)
+ }}
+ rows=[...set.values()].sort((a,b)=>a.ms-b.ms);
+ $('source').textContent=JSON.stringify(pair.scenario,null,2);
+ $('list').replaceChildren();
+ rows.forEach((r,n)=>{let b=node('button','','ev');b.append(node('time',r.ms+' ms'),node('span',r.left?.outcome??'—'),node('span',r.right?.outcome??'—'));b.onclick=()=>{stop();draw(n)};$('list').append(b)});
+ $('seek').max=rows.length-1;$('count').textContent=rows.length+' steps';$('jump').disabled=failIndex()<0;
+ side='left';draw(failIndex()<0?rows.length-1:failIndex())
+}
+function latest(s){for(let n=pos;n>=0;n--)if(rows[n][s])return rows[n][s]}
+function card(id,s,name){
+ const e=latest(s),done=e.index===pair[s].events.length-1,status=done?pair[s].status:'running',st=e.state;
+ let a=$(id),head=node('div','','flex between');head.append(node('b',name),node('span',status.toUpperCase(),'pill '+status));
+ const num=st.outputs??st.debits;
+ a.replaceChildren(head,node('div',st.total.toLocaleString('en-US'),'value'),node('small',num+(st.outputs!==undefined?' output':' debit')+(num==1?'':'s')+' · '+(st.online!==undefined?st.online+' online':st.acked?'Confirmed':st.seen?'Key stored':'No key'),'muted'))
+}
+function graph(){
+ const evs=pair[side].events,actors=[...new Set(evs.map(e=>e.input.actor))],width=780,h=actors.length*54+60;
+ const x=n=>110+n*630/Math.max(rows.length-1,1),y=a=>48+actors.indexOf(a)*54;
+ let html='<svg viewBox="0 0 '+width+' '+h+'" aria-label="Event lanes by execution step">';
+ actors.forEach(a=>{html+='<text x="0" y="'+(y(a)+5)+'" fill="#36453c">'+a+'</text><path d="M93 '+y(a)+'H765" stroke="#d2d6cb" stroke-dasharray="4 4"/>'});
+ const points=new Map;
+ rows.forEach((r,n)=>{const e=r[side];if(e)points.set(e.input.id,[x(n),y(e.input.actor)])});
+ for(const e of evs){
+ const p=points.get(e.input.parent),q=points.get(e.input.id);
+ if(p){const cy=p[1]===q[1]?p[1]-29:(p[1]+q[1])/2;
+ html+='<path d="M'+p.join(' ')+' Q'+(p[0]+q[0])/2+' '+cy+' '+q.join(' ')+'" fill="none" stroke="'+(e===rows[pos][side]?'#ee5b29':'#bcc5ba')+'" stroke-width="2"/>'}
+ }
+ html+='<rect x="'+(x(pos)-17)+'" y="1" width="34" height="'+(h-3)+'" fill="#ffebdd" opacity=".83" rx="9"/><path d="M'+x(pos)+' 5V'+(h-28)+'" stroke="#fd6029"/>';
+ rows.forEach((r,n)=>{const e=r[side],cx=x(n);html+='<text x="'+cx+'" y="'+(h-10)+'" text-anchor="middle" fill="#59665e">'+r.ms+'</text>';
+ if(e){let cy=y(e.input.actor);html+='<g role="button" tabindex="0" data-step="'+n+'"><title>'+e.input.event+' · '+r.ms+' ms</title><circle cx="'+cx+'" cy="'+cy+'" r="'+(n===pos?11:8)+'" stroke="#fffefa" stroke-width="2" fill="'+(e.failure||n===pos?'#f65e26':e.input.fault?'#ac431e':'#235743')+'"/><text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" fill="white" font-size="10">'+(e.failure?'!':e.input.fault?'×':'')+'</text></g>'}});
+ $('graph').innerHTML=html+'</svg>';
+ const frame=$('graph'),cursor=x(pos)*frame.scrollWidth/780;
+ if(cursor>frame.scrollLeft+frame.clientWidth-18||cursor<frame.scrollLeft+18)frame.scrollLeft=cursor-frame.clientWidth/2;
+ $('graph').querySelectorAll('g').forEach(g=>{g.onclick=()=>{stop();draw(+g.dataset.step)};g.onkeydown=e=>{if(e.key==='Enter')g.onclick()}})
+}
+function topology(e){
+ const events=pair[side].events, actors=[...new Set(events.map(x=>x.input.actor))];
+ const past=events.slice(0,e.index+1),offline=new Set(),counts=new Map(),links=new Map();
+ const clocks=new Map(),stamps=new Map(),anc=new Set([e.input.id]);
+ for(const r of past){
+  const i=r.input;
+  if(i.event==='crash')offline.add(i.actor);
+  if(i.event==='restart')offline.delete(i.actor);
+  counts.set(i.actor,1+(counts.get(i.actor)||0));
+  const c=new Map(clocks.get(i.actor)||[]);
+  for(const [k,v] of stamps.get(i.parent)||[])c.set(k,Math.max(v,c.get(k)||0));
+  c.set(i.actor,1+(c.get(i.actor)||0));clocks.set(i.actor,c);stamps.set(i.id,c)
+ }
+ for(const r of [...past].reverse())if(anc.has(r.input.id)){
+  if(r.input.parent)anc.add(r.input.parent);if(r.prior_writer)anc.add(r.prior_writer)
+ }
+ function jumpTo(r){stop();draw(rows.findIndex(row=>row[side]===r))}
+ const net=$('network'),edges=$('edges'),chain=$('chain');net.replaceChildren();edges.replaceChildren();chain.replaceChildren();
+ for(const actor of actors){
+  const list=events.filter(x=>x.input.actor===actor);
+  const b=node('button',actor,(actor===e.input.actor?'active ':'')+(offline.has(actor)?'down':''));
+  b.append(node('small',(offline.has(actor)?'Offline':'Online')+' · '+(counts.get(actor)||0)+' events'));
+  b.title='Next event on '+actor;b.onclick=()=>jumpTo(list.find(x=>x.index>e.index)||list[0]);net.append(b)
+ }
+ for(const r of events){
+  const i=r.input;
+  if(i.from!=='root'&&i.epoch===null){
+   const k=i.from+' → '+i.actor;
+   if(!links.has(k))links.set(k,[]);links.get(k).push(r)
+  }
+  if(anc.has(i.id)){const b=node('button','#'+i.id+' '+i.event,i.id===e.input.id?'highlight':'');b.onclick=()=>jumpTo(r);chain.append(b)}
+ }
+ for(const [label,list] of links){
+  const i=list[0].input;
+  const blocked=pair.scenario.faults.some(f=>f.kind==='partition'&&f.from===i.from&&f.to===i.actor&&f.start_ms<=e.input.ms&&e.input.ms<f.end_ms);
+  const b=node('button',label+' · '+list.filter(x=>x.index<=e.index).length+'/'+list.length,blocked?'blocked':'');
+  b.title=blocked?'Partition active':'Jump to next arrival';
+  b.onclick=()=>jumpTo(list.find(x=>x.index>e.index)||list[0]);edges.append(b)
+ }
+ $('clockVector').textContent=[...stamps.get(e.input.id)].map(([k,v])=>k+' '+v).join('  ·  ');
+ const diff=$('differences'),left=latest('left').state,right=latest('right').state;diff.replaceChildren();
+ for(const k of Object.keys(left))if(left[k]!==right[k])info(diff,k,left[k]+' → '+right[k]);
+ if(!diff.children.length)diff.textContent='Both projections match at this step.'
+}
+const storeKey='chronos-03-regressions';
+let savedRuns=[],persistence=true;
+try{const parsed=JSON.parse(localStorage.getItem(storeKey)||'[]');if(Array.isArray(parsed))savedRuns=parsed.filter(x=>Array.isArray(x)&&x.length===11&&x.every(Number.isSafeInteger)&&[0,1].includes(x[0])).slice(0,20)}catch{persistence=false}
+function shelf(write=false){
+ if(write)try{localStorage.setItem(storeKey,JSON.stringify(savedRuns))}catch{persistence=false}
+ if(!persistence)$('storageNote').textContent='Storage disabled. Pinned experiments last for this session only.';
+ $('shelf').replaceChildren();
+ savedRuns.forEach((item,n)=>{
+  const [model,start,duration,amount,loss,delay,duplicate,right,after,id,shift]=item;
+  const b=node('button',labels[model]+' · '+(right?'durable':'memory')+' · #'+id+' +'+shift+' ms');
+  b.onclick=()=>{
+   index=model;$('model').value=index;reset();switchTab('lab');
+   for(const [key,v] of Object.entries({start,duration,amount,delay,duplicate}))$(key).value=v;
+   $('loss').checked=!!loss;update();simulate();side=right?'right':'left';
+   const k=rows.findIndex(r=>r[side]?.index===after-1);
+   if(k<0)return;
+   draw(k);$('pending').value=id;$('shift').value=shift;if($('pending').value)$('fork').click()
+  };
+  const remove=node('button','Remove');remove.onclick=()=>{savedRuns.splice(n,1);shelf(true)};
+  $('shelf').append(b,remove)
+ })
+}
+function draw(n){
+ pos=Math.max(0,Math.min(n,rows.length-1));let row=rows[pos],e=latest(side),i=e.input;
+ $('title').textContent=pair.left.status==='violation'?(pair.scenario.model==='queue/1'?'One job, two outputs.':'One order, two debits.'):pair.left.status==='pass'?'One confirmed result.':'Completion unresolved.';
+ $('eyebrow').textContent=pair.scenario.request_id+' / '+(pair.scenario.model==='queue/1'?'Queue delivery':'Checkout retry');
+ $('sub').textContent='Same fault schedule. Compare a temporary request key with a key committed alongside the '+(pair.scenario.model==='queue/1'?'output.':'debit.');
+ if(pair.scenario.model==='routes/1'){
+ $('title').textContent='Concurrent deliveries';$('eyebrow').textContent=pair.scenario.request_id+' / Routes';$('sub').textContent=pair.scenario.routes.length+' paths · Compare temporary and durable request keys.'}
+ card('bad','left','In memory');card('good','right','Durable');
+ for(let s of ['left','right'])$(s).classList.toggle('on',side===s);
+ $('seek').value=pos;$('clock').textContent=row.ms+' ms';$('prev').disabled=!pos;$('next').disabled=pos===rows.length-1;
+ Array.from($('list').children).forEach((b,k)=>b.classList.toggle('active',k===pos));
+ let list=$('list'),b=list.children[pos];if(b.offsetTop-list.children[0].offsetTop<list.scrollTop||b.offsetTop-list.children[0].offsetTop>list.scrollTop+list.clientHeight-45)list.scrollTop=b.offsetTop-list.children[0].offsetTop-100;
+ $('eventId').textContent='#'+i.id;
+ const fail=e.failure,explain=fail?'The same logical key produced a second committed effect. Execution stopped here.':e.outcome==='duplicate suppressed'?'The worker recognized an existing key and skipped a second write.':i.event==='crash'?'Memory was cleared. The durable entries survived.':e.outcome==='stale reply cancelled'?'The reply belonged to a previous worker incarnation.':i.event==='timeout'||i.event==='expire'?'The timer checks whether the previous attempt was acknowledged.':'';
+ $('why').replaceChildren(node('b',row[side]?e.outcome:'No event · last state at '+i.ms+' ms',fail?'orange':''),node('p',explain||i.actor+' / '+i.event));
+ const details=$('details');details.replaceChildren();
+ info(details,'Actor',i.actor);info(details,'Input',i.event);info(details,'Attempt',String(i.attempt||'—'));info(details,'Fault',i.fault||'—');
+ for(const [label,id] of [['Parent',i.parent],['Prior writer',e.prior_writer]])if(id){const b=node('button','#'+id+' ↗','mini');b.onclick=()=>{stop();draw(rows.findIndex(r=>r[side]?.input.id===id))};info(details,label,b)}
+ const prev=pair[side].events[e.index-1]?.state||{};$('state').replaceChildren();
+ for(let [k,v] of Object.entries(e.state))info($('state'),k,(prev[k]!==undefined&&prev[k]!==v?prev[k]+' → ':'')+v);
+ $('effects').replaceChildren();for(const effect of e.effects){let [k,v]=Object.entries(effect)[0];info($('effects'),k,k==='Write'?v.key+' = '+v.value:v.kind+' +'+v.delay+' ms')}
+ if(!e.effects.length)$('effects').textContent='None';
+ $('raw').textContent=JSON.stringify(e,null,2);graph();topology(e);
+ const activity=$('activity');activity.replaceChildren();
+ for(let f of pair.scenario.faults){
+ const count=pair[side].events.filter(x=>x.activated.includes(f.id)).length;
+ info(activity,f.id,count?count+'×':'Unused')}
+ if(!pair.scenario.faults.length)activity.textContent='No faults';
+ if(api){
+ $('timeTravel').hidden=false;
+ const snap=rewind(e.index+1,0,0),pending=$('pending');pending.replaceChildren();
+ for(const item of snap.pending||[])if(item.from!=='root')pending.add(new Option('#'+item.id+' '+item.event+' at '+item.ms+' ms',item.id));
+ $('anchor').textContent=snap.checkpoint?'Snapshot '+snap.checkpoint.slice(0,10):'End of trace';
+ $('forkControls').hidden=!pending.length;
+ $('forkHelp').textContent=pending.length?'Restore this state and change one pending event. The original trace stays intact.':'Step back to a pending delivery or timer. Try the first event.';
+ }
+
+}
+function rewind(after,event,delay){
+ const ptr=api.rewind(side==='right'?1:0,after,event,delay);
+ return JSON.parse(new TextDecoder().decode(new Uint8Array(api.memory.buffer,ptr,api.output_size())))
+}
+$('fork').onclick=()=>{
+ stop();if(!$('shift').reportValidity())return;
+ const after=latest(side).index+1, event=+$('pending').value, delay=+$('shift').value;
+ const data=rewind(after,event,delay),result=node('div','','box');result.style.marginTop='12px';
+ if(data.error)result.textContent=data.error;else{
+ const t=data.branch;result.append(node('b',(side==='left'?'In memory':'Durable')+' · after step '+after+' · #'+event+' +'+delay+' ms'));
+ info(result,'Original → branch',pair[side].status+' → '+t.status);
+ const d=node('details','');d.append(node('summary','Branch events · '+t.reason));
+ for(const r of t.events)info(d,r.input.ms+' ms',r.outcome);
+ const save=node('button','Save regression','mini');
+ save.onclick=()=>saveJson(data,'chronos-branch.json');
+ const find=k=>pair.scenario.faults.find(v=>v.kind===k);
+ const outage=find('outage'),start=outage?.start_ms||0;
+ const spec=[index,start,outage?outage.end_ms-start:0,pair.scenario.amount,+!!find('drop_ack'),find('delay')?.extra_ms||0,find('duplicate')?.after_ms||0,+(side==='right'),after,event,delay];
+ const pin=node('button','Pin branch','mini');pin.onclick=()=>{savedRuns=[spec,...savedRuns.filter(x=>String(x)!==String(spec))].slice(0,20);shelf(true);$('saved').open=true;pin.textContent='Pinned'};
+ result.append(d,save,pin)}
+ $('branches').prepend(result);if($('branches').children.length>5)$('branches').lastChild.remove()
+};
+function switchTab(t){
+ stop();tab=t;mobile();for(const k of ['lab','matrixTab','replay'])$(k).classList.toggle('on',t===k);
+ $('matrix').hidden=t!=='matrixTab';$('workspace').hidden=t==='matrixTab';$('builder').hidden=t!=='lab';
+ if(t==='matrixTab'){$('title').textContent='Find the failure window.';$('eyebrow').textContent='Checkout / timing experiment';$('sub').textContent='A crash from 11 through 15 ms exposes the duplicate debit.'}
+ else if(t==='replay')reset();else draw(pos)
+}
+function update(){for(const k of keys){const v=+$(k).value;$('o'+k[0].toUpperCase()+k.slice(1)).textContent=v||k==='start'?v+' ms':'Off'}}
+function simulate(reduce=false){
+ stop();let ptr=api.simulate(index+(reduce?2:0),+$('start').value,+$('duration').value,+$('amount').value,+$('loss').checked,+$('delay').value,+$('duplicate').value);
+ let data=JSON.parse(new TextDecoder().decode(new Uint8Array(api.memory.buffer,ptr,api.output_size())));
+ $('msg').textContent=data.error||'Both runs finished locally.';if(!data.error){
+ $('trialLog').replaceChildren();
+ if(data.reduction){
+  data.reduction.trials.forEach((trial,i)=>{const row=node('div',(trial.accepted?'Removed ':'Kept ')+trial.removed.join(', ')+' · '+trial.status,'muted');row.style.animationDelay=i*100+'ms';$('trialLog').append(row)});
+  const f=data.scenario.faults;
+  if(!f.some(v=>v.kind==='outage'))$('duration').value=0;
+  if(!f.some(v=>v.kind==='delay'))$('delay').value=0;
+  if(!f.some(v=>v.kind==='duplicate'))$('duplicate').value=0;
+  $('loss').checked=f.some(v=>v.kind==='drop_ack');update();
+  $('msg').textContent='Faults '+data.reduction.before+' → '+data.reduction.after+' · '+data.reduction.trials.length+' trials · same violation.';
+ }
+ load(data)
+}
+}
+function reset(){ $('trialLog').replaceChildren();HTMLFormElement.prototype.reset.call($('params'));$('amount').value=index?1:700;update();$('msg').textContent='';load(dataset.pairs[index])}
+$('shrink').onclick=()=>simulate(true);
+function mobile(){const small=innerWidth<=920;
+ const target=small?$('mobileLab'):document.querySelector('aside');
+ if($('builder').parentElement!==target)target.prepend($('builder'));
+ $('mobileLab').hidden=tab!=='lab'||!small;
+}
+window.onresize=mobile;
+$('params').oninput=()=>{$('shrink').disabled=true;update();$('msg').textContent='Settings changed. Run to update.'};$('params').onsubmit=e=>{e.preventDefault();simulate()};$('reset').onclick=reset;
+$('model').onchange=()=>{index=+$('model').value;reset();switchTab(tab==='matrixTab'?'replay':tab)};
+dataset.pairs.forEach((p,i)=>$('model').add(new Option(p.scenario.model.split('/')[0],i)));
+$('model').hidden=dataset.pairs.length<2;
+for(let k of ['lab','replay','matrixTab'])$(k).onclick=()=>switchTab(k);
+$('lab').hidden=true;$('matrixTab').hidden=!dataset.grid.length;
+function loadEngine(){
+ const source=atob(binary),bytes=new Uint8Array(source.length);
+ for(let i=0;i<source.length;i++)bytes[i]=source.charCodeAt(i);
+ return new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports
+}
+if(binary.length>100)try{api=loadEngine();$('lab').hidden=false;$('mode').textContent='Local engine'}catch(e){$('mode').textContent='Replay only'}
+if(!api)$('matrix').querySelector('p').textContent='Columns show crash time in milliseconds. Rows show durations 1–10 ms. Select a cell for its recorded outcome.';for(let g of dataset.grid){
+ const x=g.summary;
+ $('grids').append(node('h2',x.policy+' · '+x.violations+' violations / '+x.cases,'sep'));let grid=node('div','','grid');
+ for(let n=0;n<40;n++)grid.append(node('small',n));
+ for(let d=1;d<=10;d++)for(let n=0;n<40;n++){
+ let r=g.rows[n*10+d-1],b=node('button',r.status==='violation'?'×':'·',r.status==='violation'?'fail':'');b.title='Start '+n+' ms · duration '+d+' ms · '+r.status;b.setAttribute('aria-label',b.title);
+ b.onfocus=b.onmouseenter=()=>{$('hover').textContent=b.title};
+ b.onclick=()=>{if(!api){$('hover').textContent=b.title;return}index=0;$('model').value=0;reset();$('start').value=n;$('duration').value=d;update();switchTab('lab');simulate();window.scrollTo(0,0)};
+ grid.append(b)}
+ $('grids').append(grid)
+}
+function saveJson(obj,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('download').onclick=()=>saveJson(pair.scenario,'scenario.json');
+$('prev').onclick=()=>{stop();draw(pos-1)};$('next').onclick=()=>{stop();draw(pos+1)};$('seek').oninput=()=>{stop();draw(+$('seek').value)};
+$('jump').onclick=()=>{stop();side='left';draw(failIndex())};
+for(let s of ['left','right'])$(s).onclick=()=>{side=s;draw(pos)};
+$('play').onclick=()=>{if(timer){stop();return}if(pos===rows.length-1)draw(0);$('play').textContent='Pause';timer=setInterval(()=>{draw(pos+1);if(pos===rows.length-1)stop()},700)};
+document.onkeydown=e=>{if(tab==='matrixTab'||['INPUT','SELECT','SUMMARY'].includes(e.target.tagName))return;
+ if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click();return}
+ const n={ArrowLeft:pos-1,ArrowRight:pos+1,Home:0,End:rows.length-1}[e.key];if(typeof n==='number'){e.preventDefault();stop();draw(n)}};
+reset();mobile();shelf();
+</script></body></html>

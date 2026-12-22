@@ -1,0 +1,231 @@
+{
+  "schema": "chronos.incidents/1",
+  "note": "Catalog of 25 public historical distributed-systems correctness failures with primary references. Fidelity levels distinguish exact historical reproduction, simplified analogue, and modeled abstraction. None are claimed as original discoveries.",
+  "incidents": [
+    {
+      "id": "INC-01",
+      "system": "Payment Retry / Stripe-style Idempotency",
+      "reference": "https://stripe.com/blog/idempotency",
+      "invariant": "at_most_once",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/retry.json",
+      "control": "policy=durable"
+    },
+    {
+      "id": "INC-02",
+      "system": "At-Least-Once Queue Lease Expiry",
+      "reference": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "invariant": "unique_output",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/queue.json",
+      "control": "policy=durable"
+    },
+    {
+      "id": "INC-03",
+      "system": "Asymmetric Network Partition Retry",
+      "reference": "https://jepsen.io/analyses",
+      "invariant": "at_most_once",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/partition.json",
+      "control": "policy=durable"
+    },
+    {
+      "id": "INC-04",
+      "system": "Raft Vote Persistence Across Crash",
+      "reference": "https://raft.github.io/raft.pdf",
+      "invariant": "election_safety",
+      "fidelity": "modeled_abstraction",
+      "chronos_artifact": "examples/consensus/raft-election-bad.json",
+      "control": "examples/consensus/raft-election-fixed.json"
+    },
+    {
+      "id": "INC-05",
+      "system": "Single-Decree Paxos Value Adoption",
+      "reference": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf",
+      "invariant": "agreement",
+      "fidelity": "modeled_abstraction",
+      "chronos_artifact": "examples/consensus/paxos-slot-bad.json",
+      "control": "examples/consensus/paxos-slot-fixed.json"
+    },
+    {
+      "id": "INC-06",
+      "system": "Two-Phase Commit Coordinator Recovery",
+      "reference": "https://www.microsoft.com/en-us/research/publication/consensus-on-transaction-commit/",
+      "invariant": "decision_durability",
+      "fidelity": "modeled_abstraction",
+      "chronos_artifact": "examples/consensus/two-phase-recovery-bad.json",
+      "control": "examples/consensus/two-phase-recovery-fixed.json"
+    },
+    {
+      "id": "INC-07",
+      "system": "Lease Expiry & Stale Writer Fencing",
+      "reference": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+      "invariant": "fencing_safety",
+      "fidelity": "modeled_abstraction",
+      "chronos_artifact": "examples/consensus/lease-fencing-bad.json",
+      "control": "examples/consensus/lease-fencing-fixed.json"
+    },
+    {
+      "id": "INC-08",
+      "system": "Lost Update Read-Modify-Write Race",
+      "reference": "https://docs.python.org/3/glossary.html",
+      "invariant": "no_lost_update",
+      "fidelity": "modeled_abstraction",
+      "chronos_artifact": "examples/protocols/increment-bad.json",
+      "control": "examples/protocols/increment-fixed.json"
+    },
+    {
+      "id": "INC-09",
+      "system": "Snapshot Isolation Write Skew",
+      "reference": "https://dl.acm.org/doi/10.1145/223784.223785",
+      "invariant": "serializability",
+      "fidelity": "modeled_abstraction",
+      "chronos_artifact": "examples/protocols/write-skew-bad.json",
+      "control": "examples/protocols/write-skew-fixed.json"
+    },
+    {
+      "id": "INC-10",
+      "system": "Split-Brain Dual Leader Write",
+      "reference": "https://jepsen.io/analyses/etcd-3.4.3",
+      "invariant": "single_leader",
+      "fidelity": "modeled_abstraction",
+      "chronos_artifact": "examples/protocols/split-bad.json",
+      "control": "examples/protocols/split-fixed.json"
+    },
+    {
+      "id": "INC-11",
+      "system": "Stale Cache Invalidation Race",
+      "reference": "https://engineering.fb.com/2013/04/15/scaling-engineering/scaling-memcache-at-facebook/",
+      "invariant": "cache_coherence",
+      "fidelity": "modeled_abstraction",
+      "chronos_artifact": "examples/protocols/cache-bad.json",
+      "control": "examples/protocols/cache-fixed.json"
+    },
+    {
+      "id": "INC-12",
+      "system": "Multi-Hop Message Fanout Duplicate",
+      "reference": "https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/",
+      "invariant": "duplicate_output_1",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/routes.json",
+      "control": "policy=durable"
+    },
+    {
+      "id": "INC-13",
+      "system": "PostgreSQL Unkeyed Retry Duplicate",
+      "reference": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "invariant": "at_most_once",
+      "fidelity": "live_integration_analogue",
+      "chronos_artifact": "integrations/live.py",
+      "control": "ON CONFLICT DO NOTHING"
+    },
+    {
+      "id": "INC-14",
+      "system": "Redis List Append Duplicate Delivery",
+      "reference": "https://redis.io/docs/latest/commands/sadd/",
+      "invariant": "at_most_once",
+      "fidelity": "live_integration_analogue",
+      "chronos_artifact": "integrations/live.py",
+      "control": "SADD set membership"
+    },
+    {
+      "id": "INC-15",
+      "system": "SQLite Commit-Before-Reply Process Kill",
+      "reference": "https://www.sqlite.org/atomiccommit.html",
+      "invariant": "at_most_once",
+      "fidelity": "live_crash_recovery",
+      "chronos_artifact": "research/src/bin/compare.rs",
+      "control": "durable dedup key"
+    },
+    {
+      "id": "INC-16",
+      "system": "etcd v3.4.3 Watch/Lease Regression",
+      "reference": "https://jepsen.io/analyses/etcd-3.4.3",
+      "invariant": "linearizability",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/incidents/incident-16-bad.json",
+      "control": "examples/incidents/incident-16-fixed.json"
+    },
+    {
+      "id": "INC-17",
+      "system": "ZooKeeper 3.4.x Zab Recovery Issue",
+      "reference": "https://issues.apache.org/jira/browse/ZOOKEEPER-2845",
+      "invariant": "prefix_consistency",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/incidents/incident-17-bad.json",
+      "control": "examples/incidents/incident-17-fixed.json"
+    },
+    {
+      "id": "INC-18",
+      "system": "MongoDB 3.6.4 Causal/Snapshot Issue",
+      "reference": "https://jepsen.io/analyses/mongodb-3.6.4",
+      "invariant": "snapshot_monotonicity",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/incidents/incident-18-bad.json",
+      "control": "examples/incidents/incident-18-fixed.json"
+    },
+    {
+      "id": "INC-19",
+      "system": "Kafka EOS Producer Fencing",
+      "reference": "https://cwiki.apache.org/confluence/display/KAFKA/KIP-98",
+      "invariant": "zombie_fencing",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/incidents/incident-19-bad.json",
+      "control": "examples/incidents/incident-19-fixed.json"
+    },
+    {
+      "id": "INC-20",
+      "system": "Consul 1.9 Stale Read Under Partition",
+      "reference": "https://www.hashicorp.com/blog/consul-jepsen",
+      "invariant": "linearizable_read",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/incidents/incident-20-bad.json",
+      "control": "examples/incidents/incident-20-fixed.json"
+    },
+    {
+      "id": "INC-21",
+      "system": "RabbitMQ 3.8 Mirrored Queue Loss",
+      "reference": "https://jepsen.io/analyses/rabbitmq-3.8.3",
+      "invariant": "acknowledged_durability",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/incidents/incident-21-bad.json",
+      "control": "examples/incidents/incident-21-fixed.json"
+    },
+    {
+      "id": "INC-22",
+      "system": "CockroachDB Clock Skew Read Anomaly",
+      "reference": "https://www.cockroachlabs.com/docs/stable/architecture/transaction-layer.html",
+      "invariant": "external_consistency",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/incidents/incident-22-bad.json",
+      "control": "examples/incidents/incident-22-fixed.json"
+    },
+    {
+      "id": "INC-23",
+      "system": "Amazon S3/Dynamo Sloppy Quorum Divergence",
+      "reference": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+      "invariant": "read_after_write",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "examples/incidents/incident-23-bad.json",
+      "control": "examples/incidents/incident-23-fixed.json"
+    },
+    {
+      "id": "INC-24",
+      "system": "FoundationDB Simulation Disk Tear",
+      "reference": "https://apple.github.io/foundationdb/testing.html",
+      "invariant": "storage_integrity",
+      "fidelity": "simplified_analogue",
+      "chronos_artifact": "crates/core/src/lab.rs",
+      "control": "Flush::Normal atomic sync"
+    },
+    {
+      "id": "INC-25",
+      "system": "Chubby Lock Service Lease Renewal Pause",
+      "reference": "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/",
+      "invariant": "mutual_exclusion",
+      "fidelity": "modeled_abstraction",
+      "chronos_artifact": "examples/protocols/lease-bad.json",
+      "control": "examples/protocols/lease-fixed.json"
+    }
+  ]
+}

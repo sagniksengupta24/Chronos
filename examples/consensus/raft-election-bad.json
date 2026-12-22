@@ -1,0 +1,72 @@
+{
+  "name": "raft-election-bad",
+  "initial": {
+    "vote": 0,
+    "restarted": 0,
+    "leaderA": 0,
+    "leaderB": 0
+  },
+  "processes": {
+    "A": [
+      {
+        "name": "request vote at C",
+        "set": {
+          "vote": 1
+        },
+        "when": {
+          "vote": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "count majority",
+        "set": {
+          "leaderA": 1
+        },
+        "when": {
+          "vote": 1
+        },
+        "wait": {}
+      }
+    ],
+    "B": [
+      {
+        "name": "request vote at C",
+        "set": {
+          "vote": 2
+        },
+        "when": {
+          "vote": 0
+        },
+        "wait": {}
+      },
+      {
+        "name": "count majority",
+        "set": {
+          "leaderB": 1
+        },
+        "when": {
+          "vote": 2
+        },
+        "wait": {}
+      }
+    ],
+    "C": [
+      {
+        "name": "recover",
+        "set": {
+          "restarted": 1,
+          "vote": 0
+        },
+        "when": {},
+        "wait": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "leaderA": 1,
+      "leaderB": 1
+    }
+  ]
+}

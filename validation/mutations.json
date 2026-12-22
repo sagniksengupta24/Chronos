@@ -1,0 +1,4521 @@
+{
+  "totals": {
+    "safe": 196,
+    "violation": 142
+  },
+  "items": [
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 0,
+        "field": "set",
+        "key": "snapshot",
+        "old": "db",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 0,
+        "field": "set",
+        "key": "snapshot",
+        "old": "db",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 0,
+        "field": "set",
+        "key": "snapshot",
+        "old": "db",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 0,
+        "field": "set",
+        "key": "snapshot",
+        "old": "db",
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 1,
+        "field": "set",
+        "key": "cache",
+        "old": "snapshot",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 1,
+        "field": "set",
+        "key": "cache",
+        "old": "snapshot",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 1,
+        "field": "set",
+        "key": "cache",
+        "old": "snapshot",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 1,
+        "field": "set",
+        "key": "cache",
+        "old": "snapshot",
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 1,
+        "field": "when",
+        "key": "db",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 1,
+        "field": "when",
+        "key": "db",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "reader",
+        "pc": 1,
+        "field": "when",
+        "key": "db",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 0,
+        "field": "set",
+        "key": "db",
+        "old": 2,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 0,
+        "field": "set",
+        "key": "db",
+        "old": 2,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 0,
+        "field": "set",
+        "key": "db",
+        "old": 2,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 1,
+        "field": "set",
+        "key": "cache",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 1,
+        "field": "set",
+        "key": "cache",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 1,
+        "field": "set",
+        "key": "cache",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 1,
+        "field": "set",
+        "key": "invalidated",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 1,
+        "field": "set",
+        "key": "invalidated",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "cache-fixed",
+      "edit": {
+        "actor": "writer",
+        "pc": 1,
+        "field": "set",
+        "key": "invalidated",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-A",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-A",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-A",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-A",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-A",
+        "pc": 0,
+        "field": "set",
+        "key": "A",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-A",
+        "pc": 0,
+        "field": "set",
+        "key": "A",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-A",
+        "pc": 0,
+        "field": "set",
+        "key": "A",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "field": "set",
+        "key": "reboot",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "field": "set",
+        "key": "reboot",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "field": "set",
+        "key": "reboot",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "field": "wait",
+        "key": "A",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "field": "wait",
+        "key": "A",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "voter",
+        "pc": 0,
+        "field": "wait",
+        "key": "A",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "field": "set",
+        "key": "B",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "field": "set",
+        "key": "B",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "field": "set",
+        "key": "B",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "reboot",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "reboot",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "reboot",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "field": "when",
+        "key": "vote",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "field": "when",
+        "key": "vote",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "election-fixed",
+      "edit": {
+        "actor": "candidate-B",
+        "pc": 0,
+        "field": "when",
+        "key": "vote",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 0,
+        "field": "set",
+        "key": "a",
+        "old": "counter",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 0,
+        "field": "set",
+        "key": "a",
+        "old": "counter",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 0,
+        "field": "set",
+        "key": "a",
+        "old": "counter",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 0,
+        "field": "set",
+        "key": "a",
+        "old": "counter",
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 1,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 1,
+        "field": "add",
+        "key": "counter",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 1,
+        "field": "add",
+        "key": "counter",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 1,
+        "field": "add",
+        "key": "counter",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "a",
+        "pc": 2,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 0,
+        "field": "set",
+        "key": "b",
+        "old": "counter",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 0,
+        "field": "set",
+        "key": "b",
+        "old": "counter",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 0,
+        "field": "set",
+        "key": "b",
+        "old": "counter",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 0,
+        "field": "set",
+        "key": "b",
+        "old": "counter",
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 1,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 1,
+        "field": "add",
+        "key": "counter",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 1,
+        "field": "add",
+        "key": "counter",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 1,
+        "field": "add",
+        "key": "counter",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "postcondition"
+    },
+    {
+      "base": "increment-fixed",
+      "edit": {
+        "actor": "b",
+        "pc": 2,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "field": "set",
+        "key": "primary",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "field": "set",
+        "key": "primary",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "field": "set",
+        "key": "primary",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "field": "set",
+        "key": "ownerA",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "field": "set",
+        "key": "ownerA",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "field": "set",
+        "key": "ownerA",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "field": "set",
+        "key": "replica",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "field": "set",
+        "key": "replica",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 0,
+        "field": "set",
+        "key": "replica",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 1,
+        "field": "set",
+        "key": "replica",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 1,
+        "field": "set",
+        "key": "replica",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 1,
+        "field": "set",
+        "key": "replica",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 1,
+        "field": "when",
+        "key": "promoted",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 1,
+        "field": "when",
+        "key": "promoted",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-A",
+        "pc": 1,
+        "field": "when",
+        "key": "promoted",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "controller",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "controller",
+        "pc": 0,
+        "field": "set",
+        "key": "promoted",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "controller",
+        "pc": 0,
+        "field": "set",
+        "key": "promoted",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "controller",
+        "pc": 0,
+        "field": "set",
+        "key": "promoted",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "controller",
+        "pc": 0,
+        "field": "wait",
+        "key": "primary",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "controller",
+        "pc": 0,
+        "field": "wait",
+        "key": "primary",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "controller",
+        "pc": 0,
+        "field": "wait",
+        "key": "primary",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "field": "set",
+        "key": "ownerB",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "field": "set",
+        "key": "ownerB",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "field": "set",
+        "key": "ownerB",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "promoted",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "promoted",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "promoted",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "field": "when",
+        "key": "replica",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "field": "when",
+        "key": "replica",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fixed",
+      "edit": {
+        "actor": "client-B",
+        "pc": 0,
+        "field": "when",
+        "key": "replica",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 0,
+        "field": "set",
+        "key": "lease",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 0,
+        "field": "set",
+        "key": "lease",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 0,
+        "field": "set",
+        "key": "lease",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 1,
+        "field": "set",
+        "key": "first",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 1,
+        "field": "set",
+        "key": "first",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 1,
+        "field": "set",
+        "key": "first",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 1,
+        "field": "when",
+        "key": "lease",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 1,
+        "field": "when",
+        "key": "lease",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-A",
+        "pc": 1,
+        "field": "when",
+        "key": "lease",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 0,
+        "field": "set",
+        "key": "lease",
+        "old": 2,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 0,
+        "field": "set",
+        "key": "lease",
+        "old": 2,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 0,
+        "field": "set",
+        "key": "lease",
+        "old": 2,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "lease",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "lease",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "lease",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 1,
+        "field": "set",
+        "key": "second",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 1,
+        "field": "set",
+        "key": "second",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 1,
+        "field": "set",
+        "key": "second",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 1,
+        "field": "when",
+        "key": "first",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 1,
+        "field": "when",
+        "key": "first",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "queue-fixed",
+      "edit": {
+        "actor": "consumer-B",
+        "pc": 1,
+        "field": "when",
+        "key": "first",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "network",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "network",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "network",
+        "pc": 0,
+        "field": "set",
+        "key": "link",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "network",
+        "pc": 0,
+        "field": "set",
+        "key": "link",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "network",
+        "pc": 0,
+        "field": "set",
+        "key": "link",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "network",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "network",
+        "pc": 1,
+        "field": "set",
+        "key": "promoted",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "network",
+        "pc": 1,
+        "field": "set",
+        "key": "promoted",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "network",
+        "pc": 1,
+        "field": "set",
+        "key": "promoted",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "field": "set",
+        "key": "east",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "field": "set",
+        "key": "east",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "field": "set",
+        "key": "east",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "field": "wait",
+        "key": "promoted",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "field": "wait",
+        "key": "promoted",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "field": "wait",
+        "key": "promoted",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "field": "when",
+        "key": "link",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "field": "when",
+        "key": "link",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "old leader",
+        "pc": 0,
+        "field": "when",
+        "key": "link",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "new leader",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "new leader",
+        "pc": 0,
+        "field": "set",
+        "key": "west",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "new leader",
+        "pc": 0,
+        "field": "set",
+        "key": "west",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "new leader",
+        "pc": 0,
+        "field": "set",
+        "key": "west",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "new leader",
+        "pc": 0,
+        "field": "wait",
+        "key": "promoted",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "new leader",
+        "pc": 0,
+        "field": "wait",
+        "key": "promoted",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "split-fixed",
+      "edit": {
+        "actor": "new leader",
+        "pc": 0,
+        "field": "wait",
+        "key": "promoted",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "set",
+        "key": "prepared",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "set",
+        "key": "prepared",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "set",
+        "key": "prepared",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "field": "set",
+        "key": "decision",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "field": "set",
+        "key": "decision",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "field": "set",
+        "key": "decision",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 2,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 2,
+        "field": "set",
+        "key": "B",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 2,
+        "field": "set",
+        "key": "B",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 2,
+        "field": "set",
+        "key": "B",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 2,
+        "field": "when",
+        "key": "B",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 2,
+        "field": "when",
+        "key": "B",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 2,
+        "field": "when",
+        "key": "B",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "participant-B",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "participant-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "prepared",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "participant-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "prepared",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "participant-B",
+        "pc": 0,
+        "field": "wait",
+        "key": "prepared",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "participant-B",
+        "pc": 0,
+        "field": "when",
+        "key": "B",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "participant-B",
+        "pc": 0,
+        "field": "when",
+        "key": "B",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-fixed",
+      "edit": {
+        "actor": "participant-B",
+        "pc": 0,
+        "field": "when",
+        "key": "B",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "readB",
+        "old": "B",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "readB",
+        "old": "B",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "readB",
+        "old": "B",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "readB",
+        "old": "B",
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "when",
+        "key": "B",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "when",
+        "key": "B",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "when",
+        "key": "B",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "readA",
+        "old": "A",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "readA",
+        "old": "A",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "readA",
+        "old": "A",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "readA",
+        "old": "A",
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "B",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "B",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "B",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "when",
+        "key": "A",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "when",
+        "key": "A",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "write-skew-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "when",
+        "key": "A",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 0,
+        "field": "set",
+        "key": "epoch",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 0,
+        "field": "set",
+        "key": "epoch",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 0,
+        "field": "set",
+        "key": "epoch",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 1,
+        "field": "set",
+        "key": "output",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 1,
+        "field": "set",
+        "key": "output",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 1,
+        "field": "set",
+        "key": "output",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 1,
+        "field": "when",
+        "key": "epoch",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 1,
+        "field": "when",
+        "key": "epoch",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "slow",
+        "pc": 1,
+        "field": "when",
+        "key": "epoch",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 0,
+        "field": "set",
+        "key": "epoch",
+        "old": 2,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 0,
+        "field": "set",
+        "key": "epoch",
+        "old": 2,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 0,
+        "field": "set",
+        "key": "epoch",
+        "old": 2,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 0,
+        "field": "wait",
+        "key": "epoch",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 0,
+        "field": "wait",
+        "key": "epoch",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 0,
+        "field": "wait",
+        "key": "epoch",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 1,
+        "field": "set",
+        "key": "output",
+        "old": 2,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 1,
+        "field": "set",
+        "key": "output",
+        "old": 2,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 1,
+        "field": "set",
+        "key": "output",
+        "old": 2,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 1,
+        "field": "set",
+        "key": "done",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 1,
+        "field": "set",
+        "key": "done",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "lease-fencing-fixed",
+      "edit": {
+        "actor": "fast",
+        "pc": 1,
+        "field": "set",
+        "key": "done",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "when",
+        "key": "vote",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "when",
+        "key": "vote",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "when",
+        "key": "vote",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "leaderA",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "leaderA",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "leaderA",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "when",
+        "key": "vote",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "when",
+        "key": "vote",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "when",
+        "key": "vote",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 2,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 2,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "vote",
+        "old": 2,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "when",
+        "key": "vote",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "when",
+        "key": "vote",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "when",
+        "key": "vote",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "leaderB",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "leaderB",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "leaderB",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "when",
+        "key": "vote",
+        "old": 2,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "when",
+        "key": "vote",
+        "old": 2,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "when",
+        "key": "vote",
+        "old": 2,
+        "new": 1
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "C",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "C",
+        "pc": 0,
+        "field": "set",
+        "key": "restarted",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "C",
+        "pc": 0,
+        "field": "set",
+        "key": "restarted",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "raft-election-fixed",
+      "edit": {
+        "actor": "C",
+        "pc": 0,
+        "field": "set",
+        "key": "restarted",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "voteA",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "voteA",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 0,
+        "field": "set",
+        "key": "voteA",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": "decision",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": "decision",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": "decision",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "set",
+        "key": "A",
+        "old": "decision",
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "wait",
+        "key": "decision",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "wait",
+        "key": "decision",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 1,
+        "field": "wait",
+        "key": "decision",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 2,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 2,
+        "field": "set",
+        "key": "A",
+        "old": "decision",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 2,
+        "field": "set",
+        "key": "A",
+        "old": "decision",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 2,
+        "field": "set",
+        "key": "A",
+        "old": "decision",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 2,
+        "field": "set",
+        "key": "A",
+        "old": "decision",
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 2,
+        "field": "when",
+        "key": "up",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 2,
+        "field": "when",
+        "key": "up",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "A",
+        "pc": 2,
+        "field": "when",
+        "key": "up",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "voteB",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "voteB",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 0,
+        "field": "set",
+        "key": "voteB",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "B",
+        "old": "decision",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "B",
+        "old": "decision",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "B",
+        "old": "decision",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "set",
+        "key": "B",
+        "old": "decision",
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "wait",
+        "key": "decision",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "wait",
+        "key": "decision",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 1,
+        "field": "wait",
+        "key": "decision",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 2,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 2,
+        "field": "set",
+        "key": "B",
+        "old": "decision",
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 2,
+        "field": "set",
+        "key": "B",
+        "old": "decision",
+        "new": 0
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 2,
+        "field": "set",
+        "key": "B",
+        "old": "decision",
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 2,
+        "field": "set",
+        "key": "B",
+        "old": "decision",
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "forbidden"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 2,
+        "field": "when",
+        "key": "up",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 2,
+        "field": "when",
+        "key": "up",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "B",
+        "pc": 2,
+        "field": "when",
+        "key": "up",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "operation": "omit"
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "operation": "swap_next"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "set",
+        "key": "decision",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "set",
+        "key": "decision",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "set",
+        "key": "decision",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "wait",
+        "key": "voteA",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "wait",
+        "key": "voteA",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "wait",
+        "key": "voteA",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "wait",
+        "key": "voteB",
+        "old": 1,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "wait",
+        "key": "voteB",
+        "old": 1,
+        "new": 0
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 0,
+        "field": "wait",
+        "key": "voteB",
+        "old": 1,
+        "new": 2
+      },
+      "oracle": "violation",
+      "observed": "violation",
+      "reason": "deadlock"
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "operation": "omit"
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "field": "set",
+        "key": "up",
+        "old": 0,
+        "new": null
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "field": "set",
+        "key": "up",
+        "old": 0,
+        "new": 1
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    },
+    {
+      "base": "two-phase-recovery-fixed",
+      "edit": {
+        "actor": "coordinator",
+        "pc": 1,
+        "field": "set",
+        "key": "up",
+        "old": 0,
+        "new": 2
+      },
+      "oracle": "safe",
+      "observed": "safe",
+      "reason": ""
+    }
+  ]
+}

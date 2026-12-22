@@ -1,0 +1,10 @@
+[workspace]
+[package]
+name="chronos-axum"
+version="0.3.0"
+edition="2024"
+rust-version="1.88"
+[dependencies]
+tokio={version="1",features=["rt","macros","net"]}
+axum="0.8"
+chronos-research={path="../../research"}

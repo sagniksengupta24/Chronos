@@ -1,0 +1,546 @@
+{
+  "counts": {
+    "violation": 170,
+    "pruned": 680,
+    "safe": 46
+  },
+  "cases": {
+    "cache-bad": {
+      "clock_order": [
+        "reader",
+        "writer"
+      ],
+      "prefixes": 10,
+      "program": "cache-bad",
+      "pruned": 0,
+      "reason": "forbidden",
+      "status": "violation",
+      "strategy": "dpor",
+      "terminals": 2,
+      "witness": [
+        {
+          "actor": "reader",
+          "clock": [
+            1,
+            0
+          ],
+          "event": "fetch",
+          "pc": 0
+        },
+        {
+          "actor": "writer",
+          "clock": [
+            1,
+            1
+          ],
+          "event": "update",
+          "pc": 0
+        },
+        {
+          "actor": "writer",
+          "clock": [
+            1,
+            2
+          ],
+          "event": "invalidate",
+          "pc": 1
+        },
+        {
+          "actor": "reader",
+          "clock": [
+            2,
+            2
+          ],
+          "event": "populate",
+          "pc": 1
+        }
+      ]
+    },
+    "cache-fixed": {
+      "clock_order": [
+        "reader",
+        "writer"
+      ],
+      "prefixes": 16,
+      "program": "cache-fixed",
+      "pruned": 1,
+      "reason": "",
+      "status": "safe",
+      "strategy": "dpor",
+      "terminals": 5,
+      "witness": []
+    },
+    "election-bad": {
+      "clock_order": [
+        "candidate-A",
+        "candidate-B",
+        "voter"
+      ],
+      "prefixes": 4,
+      "program": "election-bad",
+      "pruned": 0,
+      "reason": "forbidden",
+      "status": "violation",
+      "strategy": "dpor",
+      "terminals": 0,
+      "witness": [
+        {
+          "actor": "candidate-A",
+          "clock": [
+            1,
+            0,
+            0
+          ],
+          "event": "self plus voter",
+          "pc": 0
+        },
+        {
+          "actor": "voter",
+          "clock": [
+            1,
+            0,
+            1
+          ],
+          "event": "restart",
+          "pc": 0
+        },
+        {
+          "actor": "candidate-B",
+          "clock": [
+            1,
+            1,
+            1
+          ],
+          "event": "self plus voter",
+          "pc": 0
+        }
+      ]
+    },
+    "election-fixed": {
+      "clock_order": [
+        "candidate-A",
+        "candidate-B",
+        "voter"
+      ],
+      "prefixes": 4,
+      "program": "election-fixed",
+      "pruned": 0,
+      "reason": "",
+      "status": "safe",
+      "strategy": "dpor",
+      "terminals": 1,
+      "witness": []
+    },
+    "increment-bad": {
+      "clock_order": [
+        "a",
+        "b"
+      ],
+      "prefixes": 11,
+      "program": "increment-bad",
+      "pruned": 0,
+      "reason": "postcondition",
+      "status": "violation",
+      "strategy": "dpor",
+      "terminals": 2,
+      "witness": [
+        {
+          "actor": "a",
+          "clock": [
+            1,
+            0
+          ],
+          "event": "read",
+          "pc": 0
+        },
+        {
+          "actor": "a",
+          "clock": [
+            2,
+            0
+          ],
+          "event": "compute",
+          "pc": 1
+        },
+        {
+          "actor": "b",
+          "clock": [
+            0,
+            1
+          ],
+          "event": "read",
+          "pc": 0
+        },
+        {
+          "actor": "a",
+          "clock": [
+            3,
+            1
+          ],
+          "event": "publish",
+          "pc": 2
+        },
+        {
+          "actor": "b",
+          "clock": [
+            0,
+            2
+          ],
+          "event": "compute",
+          "pc": 1
+        },
+        {
+          "actor": "b",
+          "clock": [
+            3,
+            3
+          ],
+          "event": "publish",
+          "pc": 2
+        }
+      ]
+    },
+    "increment-fixed": {
+      "clock_order": [
+        "a",
+        "b"
+      ],
+      "prefixes": 31,
+      "program": "increment-fixed",
+      "pruned": 10,
+      "reason": "",
+      "status": "safe",
+      "strategy": "dpor",
+      "terminals": 6,
+      "witness": []
+    },
+    "lease-bad": {
+      "clock_order": [
+        "client-A",
+        "client-B",
+        "controller"
+      ],
+      "prefixes": 8,
+      "program": "lease-bad",
+      "pruned": 0,
+      "reason": "forbidden",
+      "status": "violation",
+      "strategy": "dpor",
+      "terminals": 1,
+      "witness": [
+        {
+          "actor": "client-A",
+          "clock": [
+            1,
+            0,
+            0
+          ],
+          "event": "grant primary",
+          "pc": 0
+        },
+        {
+          "actor": "controller",
+          "clock": [
+            1,
+            0,
+            1
+          ],
+          "event": "promote standby",
+          "pc": 0
+        },
+        {
+          "actor": "client-A",
+          "clock": [
+            2,
+            0,
+            1
+          ],
+          "event": "replicate",
+          "pc": 1
+        },
+        {
+          "actor": "client-B",
+          "clock": [
+            2,
+            1,
+            1
+          ],
+          "event": "acquire on standby",
+          "pc": 0
+        }
+      ]
+    },
+    "lease-fixed": {
+      "clock_order": [
+        "client-A",
+        "client-B",
+        "controller"
+      ],
+      "prefixes": 10,
+      "program": "lease-fixed",
+      "pruned": 0,
+      "reason": "",
+      "status": "safe",
+      "strategy": "dpor",
+      "terminals": 3,
+      "witness": []
+    },
+    "queue-bad": {
+      "clock_order": [
+        "consumer-A",
+        "consumer-B"
+      ],
+      "prefixes": 5,
+      "program": "queue-bad",
+      "pruned": 0,
+      "reason": "forbidden",
+      "status": "violation",
+      "strategy": "dpor",
+      "terminals": 0,
+      "witness": [
+        {
+          "actor": "consumer-A",
+          "clock": [
+            1,
+            0
+          ],
+          "event": "lease",
+          "pc": 0
+        },
+        {
+          "actor": "consumer-A",
+          "clock": [
+            2,
+            0
+          ],
+          "event": "publish",
+          "pc": 1
+        },
+        {
+          "actor": "consumer-B",
+          "clock": [
+            1,
+            1
+          ],
+          "event": "redeliver",
+          "pc": 0
+        },
+        {
+          "actor": "consumer-B",
+          "clock": [
+            2,
+            2
+          ],
+          "event": "publish",
+          "pc": 1
+        }
+      ]
+    },
+    "queue-fixed": {
+      "clock_order": [
+        "consumer-A",
+        "consumer-B"
+      ],
+      "prefixes": 10,
+      "program": "queue-fixed",
+      "pruned": 0,
+      "reason": "",
+      "status": "safe",
+      "strategy": "dpor",
+      "terminals": 3,
+      "witness": []
+    },
+    "split-bad": {
+      "clock_order": [
+        "network",
+        "new leader",
+        "old leader"
+      ],
+      "prefixes": 5,
+      "program": "split-bad",
+      "pruned": 0,
+      "reason": "forbidden",
+      "status": "violation",
+      "strategy": "dpor",
+      "terminals": 0,
+      "witness": [
+        {
+          "actor": "network",
+          "clock": [
+            1,
+            0,
+            0
+          ],
+          "event": "partition",
+          "pc": 0
+        },
+        {
+          "actor": "network",
+          "clock": [
+            2,
+            0,
+            0
+          ],
+          "event": "promote",
+          "pc": 1
+        },
+        {
+          "actor": "new leader",
+          "clock": [
+            2,
+            1,
+            0
+          ],
+          "event": "accept",
+          "pc": 0
+        },
+        {
+          "actor": "old leader",
+          "clock": [
+            2,
+            1,
+            1
+          ],
+          "event": "accept after split",
+          "pc": 0
+        }
+      ]
+    },
+    "split-fixed": {
+      "clock_order": [
+        "network",
+        "new leader",
+        "old leader"
+      ],
+      "prefixes": 7,
+      "program": "split-fixed",
+      "pruned": 0,
+      "reason": "",
+      "status": "safe",
+      "strategy": "dpor",
+      "terminals": 2,
+      "witness": []
+    },
+    "two-phase-bad": {
+      "clock_order": [
+        "coordinator",
+        "participant-B"
+      ],
+      "prefixes": 6,
+      "program": "two-phase-bad",
+      "pruned": 0,
+      "reason": "forbidden",
+      "status": "violation",
+      "strategy": "dpor",
+      "terminals": 1,
+      "witness": [
+        {
+          "actor": "coordinator",
+          "clock": [
+            1,
+            0
+          ],
+          "event": "both prepared",
+          "pc": 0
+        },
+        {
+          "actor": "coordinator",
+          "clock": [
+            2,
+            0
+          ],
+          "event": "commit decision",
+          "pc": 1
+        },
+        {
+          "actor": "participant-B",
+          "clock": [
+            2,
+            1
+          ],
+          "event": "timeout",
+          "pc": 0
+        }
+      ]
+    },
+    "two-phase-fixed": {
+      "clock_order": [
+        "coordinator",
+        "participant-B"
+      ],
+      "prefixes": 7,
+      "program": "two-phase-fixed",
+      "pruned": 1,
+      "reason": "",
+      "status": "safe",
+      "strategy": "dpor",
+      "terminals": 2,
+      "witness": []
+    },
+    "write-skew-bad": {
+      "clock_order": [
+        "A",
+        "B"
+      ],
+      "prefixes": 8,
+      "program": "write-skew-bad",
+      "pruned": 0,
+      "reason": "forbidden",
+      "status": "violation",
+      "strategy": "dpor",
+      "terminals": 1,
+      "witness": [
+        {
+          "actor": "A",
+          "clock": [
+            1,
+            0
+          ],
+          "event": "take snapshot",
+          "pc": 0
+        },
+        {
+          "actor": "B",
+          "clock": [
+            0,
+            1
+          ],
+          "event": "take snapshot",
+          "pc": 0
+        },
+        {
+          "actor": "A",
+          "clock": [
+            2,
+            1
+          ],
+          "event": "go off call",
+          "pc": 1
+        },
+        {
+          "actor": "B",
+          "clock": [
+            2,
+            2
+          ],
+          "event": "go off call",
+          "pc": 1
+        }
+      ]
+    },
+    "write-skew-fixed": {
+      "clock_order": [
+        "A",
+        "B"
+      ],
+      "prefixes": 19,
+      "program": "write-skew-fixed",
+      "pruned": 0,
+      "reason": "",
+      "status": "safe",
+      "strategy": "dpor",
+      "terminals": 6,
+      "witness": []
+    }
+  }
+}

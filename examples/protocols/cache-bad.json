@@ -1,0 +1,50 @@
+{
+  "name": "cache-bad",
+  "initial": {
+    "db": 1,
+    "cache": 0,
+    "snapshot": 0,
+    "invalidated": 0
+  },
+  "processes": {
+    "reader": [
+      {
+        "name": "fetch",
+        "set": {
+          "snapshot": "db"
+        }
+      },
+      {
+        "name": "populate",
+        "set": {
+          "cache": "snapshot"
+        },
+        "when": {}
+      }
+    ],
+    "writer": [
+      {
+        "name": "update",
+        "set": {
+          "db": 2
+        }
+      },
+      {
+        "name": "invalidate",
+        "set": {
+          "cache": 0,
+          "invalidated": 1
+        }
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "invalidated": 1,
+      "cache": 1
+    }
+  ],
+  "finish": {
+    "db": 2
+  }
+}

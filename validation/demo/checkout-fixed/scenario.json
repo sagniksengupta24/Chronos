@@ -1,0 +1,1 @@
+{"amount":700,"faults":[{"end_ms":25,"id":"restart","kind":"outage","start_ms":12}],"horizon_ms":100,"max_events":64,"model":"checkout/1","policy":"durable","request_id":"order-42","schema":"chronos.scenario/1"}

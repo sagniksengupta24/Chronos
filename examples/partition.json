@@ -1,0 +1,10 @@
+{
+  "schema":"chronos.scenario/1", "model":"checkout/1", "policy":"volatile",
+  "request_id":"order-67","amount":300,"max_events":64,"horizon_ms":160,
+  "faults":[
+    {"kind":"partition","id":"link","from":"worker","to":"client","start_ms":19,"end_ms":25},
+    {"kind":"outage","id":"repair","start_ms":28,"end_ms":37},
+    {"kind":"delay","id":"slow","kind_of_message":"receive","attempt":2,"extra_ms":5},
+    {"kind":"duplicate","id":"copy","kind_of_message":"receive","attempt":2,"after_ms":2}
+  ]
+}

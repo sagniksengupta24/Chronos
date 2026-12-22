@@ -1,0 +1,104 @@
+{
+  "name": "two-phase-recovery-fixed",
+  "initial": {
+    "voteA": 0,
+    "voteB": 0,
+    "decision": 0,
+    "A": 0,
+    "B": 0,
+    "up": 1
+  },
+  "processes": {
+    "A": [
+      {
+        "name": "prepare",
+        "set": {
+          "voteA": 1
+        },
+        "when": {},
+        "wait": {}
+      },
+      {
+        "name": "apply decision",
+        "set": {
+          "A": "decision"
+        },
+        "when": {},
+        "wait": {
+          "decision": 1
+        }
+      },
+      {
+        "name": "recover after coordinator loss",
+        "set": {
+          "A": "decision"
+        },
+        "when": {
+          "up": 0
+        },
+        "wait": {}
+      }
+    ],
+    "B": [
+      {
+        "name": "prepare",
+        "set": {
+          "voteB": 1
+        },
+        "when": {},
+        "wait": {}
+      },
+      {
+        "name": "apply decision",
+        "set": {
+          "B": "decision"
+        },
+        "when": {},
+        "wait": {
+          "decision": 1
+        }
+      },
+      {
+        "name": "recover after coordinator loss",
+        "set": {
+          "B": "decision"
+        },
+        "when": {
+          "up": 0
+        },
+        "wait": {}
+      }
+    ],
+    "coordinator": [
+      {
+        "name": "log commit",
+        "set": {
+          "decision": 1
+        },
+        "when": {},
+        "wait": {
+          "voteA": 1,
+          "voteB": 1
+        }
+      },
+      {
+        "name": "stop",
+        "set": {
+          "up": 0
+        },
+        "when": {},
+        "wait": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "A": 2,
+      "B": 1
+    },
+    {
+      "A": 1,
+      "B": 2
+    }
+  ]
+}

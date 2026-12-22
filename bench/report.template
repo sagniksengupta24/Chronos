@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>ChronosBench · Release evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#1c2924;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:30px 4vw 66px}header,nav,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #d8ded3}header b{font-size:22px;letter-spacing:-1px}header b:before{content:'◴';color:#eb5623;font-size:26px;margin-right:8px}
+nav{justify-content:flex-start;margin:20px 0 12px}small,code,output{font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}small{color:#58645c}
+h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.047em;font-size:clamp(40px,6vw,74px);line-height:1.03;margin:45px 0 14px}
+h2{letter-spacing:-.04em;margin:4px 0 12px;font-size:23px}p{max-width:760px;color:#49574f;margin:12px 0 20px}
+section{border:1px solid #ddded5;background:#fffefa;border-radius:20px;padding:clamp(16px,3vw,32px);margin:16px 0}
+button,select{cursor:pointer;font:inherit;border:1px solid #dcded5;border-radius:9px;padding:9px 13px;background:#fffefa;color:inherit;max-width:100%}
+[aria-pressed=true]{color:#fffefa;background:#174e3b}input{width:100%;accent-color:#1f5b42}button:hover{border-color:#194937}
+.count{font-size:30px;font-weight:600;letter-spacing:-1px}#bars>div{margin:21px 0 6px;display:flex;height:17px;background:#e4e3da;border-radius:6px;overflow:hidden}
+.pass{background:#27795a}.bad{background:#f26332}.unresolved{background:#daa72f}
+#bars span{display:block}#bars small{display:block;margin-bottom:14px}
+#spark{width:100%;display:block;margin:12px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;border-radius:12px;background:#eff1e8;font:13px/1.6 monospace}
+li{margin-bottom:8px}label{font-weight:600}footer{margin-top:30px}
+@media(max-width:550px){nav{gap:4px}button{font-size:14px;padding:8px}section{border-radius:12px}header small{font-size:12px}}
+</style>
+<main><header><b>ChronosBench</b><small>0.3.0 / LOCAL EVIDENCE</small></header>
+<h1>When a retry writes twice.</h1><p>Replay the same faults against three checkout configurations. A durable request key prevents the second debit. One extra retry restores confirmation in the tested outage windows.</p>
+<nav><button id="tab0" aria-pressed="true">Campaign</button><button id="tab1" aria-pressed="false">Protocol traces</button><button id="tab2" aria-pressed="false">Comparisons</button></nav>
+<article id="page0"><section>
+<div class="row"><h2 id="runs">1,000,000 plans per configuration</h2><button id="all">All batches</button></div>
+<div id="bars"></div>
+<p>Green shows confirmed results, orange shows duplicate debits and gold marks unresolved runs. Separate batches can contain overlapping plans.</p>
+<div class="row"><label for="seek">Inspect a batch</label><output id="seed">All 1,000 batches</output></div>
+<svg viewBox="0 0 1000 105" id="spark" role="img" aria-label="Volatile duplicate counts by batch"></svg>
+<input type="range" min="0" max="999" id="seek" value="0"><small>Each column shows the number of volatile violations in 1,000 trials. Move the slider to inspect a batch.</small>
+<pre id="hash"></pre></section>
+<section><h2>Reproduce the campaign</h2><pre>python3 tools/qualify.py
+python3 tools/stress.py</pre><p>The search adapts to changes in observed behavior. These frequencies describe the generated tests and cannot estimate production risk. The checkout service is a synthetic model with a 180 ms horizon.</p></section></article>
+<article id="page1" hidden><section><div class="row"><h2>Bounded protocols</h2><select id="case" aria-label="Choose a protocol"></select></div>
+<p id="result"></p><ol id="steps"></ol><pre id="run"></pre><p>These programs model a specific election, ballot, recovery or lease scenario. A safe verdict applies to the finite program and its checked property.</p></section></article>
+<article id="page2" hidden><section><h2>Live duplicate delivery</h2><p>Eight distinct keys travel in two waves. Each transport receives 16 operations. The raw control allows duplicate writes. The protected service should store eight keys.</p><div id="live"></div></section>
+<section><h2>Independent checks</h2><div id="comparison"></div><p>Each comparison uses a small matched workload. Results describe verdict agreement only. See VALIDATION.md for limitations.</p></section></article>
+<footer><small>CHRONOS / REPRODUCIBLE SYSTEMS LAB</small></footer></main>
+<script>
+const d=/*RECORDS*/null,$=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US');
+for(let i=0;i<3;i++)$('tab'+i).onclick=()=>{for(let j=0;j<3;j++){$('page'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))}};
+function line(el,txt){const n=document.createElement('p');n.textContent=txt;el.append(n)}
+function draw(k){
+ const records=k===null?d.series:[d.series[k]],sum=i=>records.reduce((n,r)=>n+r[i],0),total=records.length*1000;
+ $('runs').textContent=fmt(total)+' trials per configuration';$('bars').replaceChildren();
+ for(const [name,p,b,u] of [['Volatile · 3 attempts',sum(1),sum(2),sum(3)],['Durable · 3 attempts',sum(4),0,sum(5)],['Durable · 4 attempts',sum(6),0,0]]){
+ const title=document.createElement('b');title.textContent=name;const bar=document.createElement('div');
+ for(const [v,c] of [[p,'pass'],[b,'bad'],[u,'unresolved']]){let piece=document.createElement('span');piece.className=c;piece.style.width=(100*v/total)+'%';bar.append(piece)}
+ const caption=document.createElement('small');caption.textContent=fmt(p)+' confirmed  /  '+fmt(b)+' violations  /  '+fmt(u)+' unresolved';$('bars').append(title,bar,caption)
+ }
+ $('seed').textContent=k===null?'All 1,000 batches':'Batch '+(k+1)+' · seed '+d.series[k][0];
+ $('hash').textContent=k===null?'1,000 ordered batch digests verified':'BLAKE3 · '+d.series[k][7];
+ const a=d.series.map((r,i)=>'M'+i+' 105V'+(105-r[2]/10)).join('');
+ $('spark').innerHTML='<path stroke="#e97a4d" d="'+a+'"/>'+(k===null?'':'<path stroke="#143e32" stroke-width="4" d="M'+k+' 0v105"/>')
+}
+$('seek').oninput=()=>draw(+$('seek').value);$('all').onclick=()=>draw(null);draw(null);
+for(const key of Object.keys(d.cases))$('case').add(new Option(key,key));
+$('case').onchange=()=>{const k=$('case').value,r=d.cases[k];$('result').textContent=r.status.toUpperCase()+' · '+r.states+' states · '+r.reason;$('steps').replaceChildren();for(const e of r.witness){const n=document.createElement('li');n.textContent=e.actor+' / '+e.event;$('steps').append(n)}$('run').textContent='chronos explore examples/consensus/'+k+'.json'};$('case').onchange();
+for(const r of d.controls.filter(x=>x.mode==='raw'))line($('live'),r.service.replaceAll('_',' ')+'  ·  '+r.stored+' raw → '+d.controls.find(x=>x.mode==='durable'&&x.service===r.service).stored+' protected');
+for(const r of d.counter)line($('comparison'),'Counter ('+r.case+') · '+r.chronos_verdict+' · '+r.chronos_states+' states in Chronos and '+r.tlc_distinct+' in TLC');
+line($('comparison'),'Porcupine · '+d.histories.matched+' matched histories, including '+d.histories.violations+' violations.');
+line($('comparison'),'Independent mutation oracle · '+d.mutants.violation+' violating programs and '+d.mutants.safe+' controls.');
+</script></html>

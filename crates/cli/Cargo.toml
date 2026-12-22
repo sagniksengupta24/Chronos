@@ -1,0 +1,15 @@
+[package]
+name="chronos-cli"
+version.workspace=true
+edition.workspace=true
+rust-version.workspace=true
+[dependencies]
+chronos-core.workspace=true
+chronos-models.workspace=true
+chronos-search.workspace=true
+chronos-evidence.workspace=true
+serde_json.workspace=true
+clap.workspace=true
+[[bin]]
+name="chronos"
+path="src/main.rs"

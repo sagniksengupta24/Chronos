@@ -1,0 +1,16 @@
+[
+  {
+    "case": "bad",
+    "tlc_distinct": 21,
+    "tlc_violation": true,
+    "chronos_states": 22,
+    "chronos_verdict": "violation"
+  },
+  {
+    "case": "fixed",
+    "tlc_distinct": 28,
+    "tlc_violation": false,
+    "chronos_states": 28,
+    "chronos_verdict": "safe"
+  }
+]

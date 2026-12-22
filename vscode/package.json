@@ -1,0 +1,9 @@
+{
+ "name":"chronos-replay","publisher":"chronos-local","displayName":"Chronos Replay","version":"0.9.0",
+ "description":"Verify a saved Chronos scenario or replay a branch locally.",
+ "engines":{"vscode":"^1.85.0"},"main":"./extension.js","categories":["Testing"],
+ "capabilities":{"untrustedWorkspaces":{"supported":false}},
+ "contributes":{"commands":[{"command":"chronos.verify","title":"Chronos: Verify Active JSON"}],
+ "menus":{"editor/title":[{"command":"chronos.verify","when":"resourceExtname == .json","group":"navigation"}]},
+ "configuration":{"title":"Chronos","properties":{"chronos.binary":{"type":"string","default":"chronos","scope":"machine","description":"Absolute Chronos executable path or chronos on PATH."}}}}
+}

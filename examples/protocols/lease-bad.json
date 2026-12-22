@@ -1,0 +1,62 @@
+{
+  "name": "lease-bad",
+  "initial": {
+    "primary": 0,
+    "replica": 0,
+    "ownerA": 0,
+    "ownerB": 0,
+    "promoted": 0
+  },
+  "processes": {
+    "client-A": [
+      {
+        "name": "grant primary",
+        "set": {
+          "primary": 1,
+          "ownerA": 1
+        }
+      },
+      {
+        "name": "replicate",
+        "set": {
+          "replica": 1
+        },
+        "when": {
+          "promoted": 0
+        }
+      }
+    ],
+    "controller": [
+      {
+        "name": "promote standby",
+        "set": {
+          "promoted": 1
+        },
+        "wait": {
+          "primary": 1
+        }
+      }
+    ],
+    "client-B": [
+      {
+        "name": "acquire on standby",
+        "set": {
+          "ownerB": 1
+        },
+        "wait": {
+          "promoted": 1
+        },
+        "when": {
+          "replica": 0
+        }
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "ownerA": 1,
+      "ownerB": 1
+    }
+  ],
+  "finish": {}
+}

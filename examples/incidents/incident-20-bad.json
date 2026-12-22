@@ -1,0 +1,61 @@
+{
+  "name": "incident-20-bad",
+  "initial": {
+    "ack": 0,
+    "finished": 0,
+    "isolated": 0,
+    "leader": 0,
+    "read": 0,
+    "split": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "partition",
+        "set": {
+          "split": 1
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "quorum write",
+        "set": {
+          "leader": 1,
+          "ack": 1
+        },
+        "wait": {},
+        "when": {}
+      }
+    ],
+    "b": [
+      {
+        "name": "read",
+        "set": {
+          "read": "isolated"
+        },
+        "wait": {
+          "ack": 1,
+          "split": 1
+        },
+        "when": {}
+      },
+      {
+        "name": "respond",
+        "set": {
+          "finished": 1
+        },
+        "wait": {},
+        "when": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "ack": 1,
+      "read": 0,
+      "finished": 1
+    }
+  ],
+  "finish": {}
+}

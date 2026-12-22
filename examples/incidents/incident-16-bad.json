@@ -1,0 +1,49 @@
+{
+  "name": "incident-16-bad",
+  "initial": {
+    "expired": 0,
+    "lease": 0,
+    "seen": 0,
+    "visible": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "put",
+        "set": {
+          "lease": 1,
+          "visible": 1
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "expire",
+        "set": {
+          "lease": 0,
+          "expired": 1
+        },
+        "wait": {},
+        "when": {}
+      }
+    ],
+    "b": [
+      {
+        "name": "watch",
+        "set": {
+          "seen": "visible"
+        },
+        "wait": {
+          "expired": 1
+        },
+        "when": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "seen": 1
+    }
+  ],
+  "finish": {}
+}

@@ -1,0 +1,784 @@
+{
+  "fixtures": {
+    "cache-bad": {
+      "full": {
+        "merged": 2,
+        "por": false,
+        "program": "cache-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 15,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 16,
+        "witness": [
+          {
+            "actor": "reader",
+            "event": "fetch",
+            "pc": 0
+          },
+          {
+            "actor": "writer",
+            "event": "update",
+            "pc": 0
+          },
+          {
+            "actor": "writer",
+            "event": "invalidate",
+            "pc": 1
+          },
+          {
+            "actor": "reader",
+            "event": "populate",
+            "pc": 1
+          }
+        ]
+      },
+      "reduced": {
+        "merged": 1,
+        "por": true,
+        "program": "cache-bad",
+        "pruned": 1,
+        "reason": "forbidden[0]",
+        "states": 14,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 14,
+        "witness": [
+          {
+            "actor": "reader",
+            "event": "fetch",
+            "pc": 0
+          },
+          {
+            "actor": "writer",
+            "event": "update",
+            "pc": 0
+          },
+          {
+            "actor": "writer",
+            "event": "invalidate",
+            "pc": 1
+          },
+          {
+            "actor": "reader",
+            "event": "populate",
+            "pc": 1
+          }
+        ]
+      }
+    },
+    "cache-fixed": {
+      "full": {
+        "merged": 4,
+        "por": false,
+        "program": "cache-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 14,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 17,
+        "witness": []
+      },
+      "reduced": {
+        "merged": 3,
+        "por": true,
+        "program": "cache-fixed",
+        "pruned": 1,
+        "reason": "finite state space exhausted",
+        "states": 13,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 15,
+        "witness": []
+      }
+    },
+    "election-bad": {
+      "full": {
+        "merged": 0,
+        "por": false,
+        "program": "election-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 4,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 3,
+        "witness": [
+          {
+            "actor": "candidate-A",
+            "event": "self plus voter",
+            "pc": 0
+          },
+          {
+            "actor": "voter",
+            "event": "restart",
+            "pc": 0
+          },
+          {
+            "actor": "candidate-B",
+            "event": "self plus voter",
+            "pc": 0
+          }
+        ]
+      },
+      "reduced": {
+        "merged": 0,
+        "por": true,
+        "program": "election-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 4,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 3,
+        "witness": [
+          {
+            "actor": "candidate-A",
+            "event": "self plus voter",
+            "pc": 0
+          },
+          {
+            "actor": "voter",
+            "event": "restart",
+            "pc": 0
+          },
+          {
+            "actor": "candidate-B",
+            "event": "self plus voter",
+            "pc": 0
+          }
+        ]
+      }
+    },
+    "election-fixed": {
+      "full": {
+        "merged": 0,
+        "por": false,
+        "program": "election-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 4,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 3,
+        "witness": []
+      },
+      "reduced": {
+        "merged": 0,
+        "por": true,
+        "program": "election-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 4,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 3,
+        "witness": []
+      }
+    },
+    "increment-bad": {
+      "full": {
+        "merged": 7,
+        "por": false,
+        "program": "increment-bad",
+        "pruned": 0,
+        "reason": "postcondition",
+        "states": 22,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 28,
+        "witness": [
+          {
+            "actor": "a",
+            "event": "read",
+            "pc": 0
+          },
+          {
+            "actor": "a",
+            "event": "compute",
+            "pc": 1
+          },
+          {
+            "actor": "b",
+            "event": "read",
+            "pc": 0
+          },
+          {
+            "actor": "a",
+            "event": "publish",
+            "pc": 2
+          },
+          {
+            "actor": "b",
+            "event": "compute",
+            "pc": 1
+          },
+          {
+            "actor": "b",
+            "event": "publish",
+            "pc": 2
+          }
+        ]
+      },
+      "reduced": {
+        "merged": 2,
+        "por": true,
+        "program": "increment-bad",
+        "pruned": 4,
+        "reason": "postcondition",
+        "states": 19,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 20,
+        "witness": [
+          {
+            "actor": "a",
+            "event": "read",
+            "pc": 0
+          },
+          {
+            "actor": "a",
+            "event": "compute",
+            "pc": 1
+          },
+          {
+            "actor": "b",
+            "event": "read",
+            "pc": 0
+          },
+          {
+            "actor": "b",
+            "event": "compute",
+            "pc": 1
+          },
+          {
+            "actor": "a",
+            "event": "publish",
+            "pc": 2
+          },
+          {
+            "actor": "b",
+            "event": "publish",
+            "pc": 2
+          }
+        ]
+      }
+    },
+    "increment-fixed": {
+      "full": {
+        "merged": 11,
+        "por": false,
+        "program": "increment-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 28,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 3,
+        "transitions": 38,
+        "witness": []
+      },
+      "reduced": {
+        "merged": 2,
+        "por": true,
+        "program": "increment-fixed",
+        "pruned": 5,
+        "reason": "finite state space exhausted",
+        "states": 21,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 3,
+        "transitions": 22,
+        "witness": []
+      }
+    },
+    "lease-bad": {
+      "full": {
+        "merged": 0,
+        "por": false,
+        "program": "lease-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 9,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 0,
+        "transitions": 8,
+        "witness": [
+          {
+            "actor": "client-A",
+            "event": "grant primary",
+            "pc": 0
+          },
+          {
+            "actor": "controller",
+            "event": "promote standby",
+            "pc": 0
+          },
+          {
+            "actor": "client-B",
+            "event": "acquire on standby",
+            "pc": 0
+          }
+        ]
+      },
+      "reduced": {
+        "merged": 0,
+        "por": true,
+        "program": "lease-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 9,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 0,
+        "transitions": 8,
+        "witness": [
+          {
+            "actor": "client-A",
+            "event": "grant primary",
+            "pc": 0
+          },
+          {
+            "actor": "controller",
+            "event": "promote standby",
+            "pc": 0
+          },
+          {
+            "actor": "client-B",
+            "event": "acquire on standby",
+            "pc": 0
+          }
+        ]
+      }
+    },
+    "lease-fixed": {
+      "full": {
+        "merged": 2,
+        "por": false,
+        "program": "lease-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 7,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 8,
+        "witness": []
+      },
+      "reduced": {
+        "merged": 2,
+        "por": true,
+        "program": "lease-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 7,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 8,
+        "witness": []
+      }
+    },
+    "queue-bad": {
+      "full": {
+        "merged": 2,
+        "por": false,
+        "program": "queue-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 7,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 8,
+        "witness": [
+          {
+            "actor": "consumer-A",
+            "event": "lease",
+            "pc": 0
+          },
+          {
+            "actor": "consumer-A",
+            "event": "publish",
+            "pc": 1
+          },
+          {
+            "actor": "consumer-B",
+            "event": "redeliver",
+            "pc": 0
+          },
+          {
+            "actor": "consumer-B",
+            "event": "publish",
+            "pc": 1
+          }
+        ]
+      },
+      "reduced": {
+        "merged": 1,
+        "por": true,
+        "program": "queue-bad",
+        "pruned": 1,
+        "reason": "forbidden[0]",
+        "states": 6,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 6,
+        "witness": [
+          {
+            "actor": "consumer-A",
+            "event": "lease",
+            "pc": 0
+          },
+          {
+            "actor": "consumer-B",
+            "event": "redeliver",
+            "pc": 0
+          },
+          {
+            "actor": "consumer-A",
+            "event": "publish",
+            "pc": 1
+          },
+          {
+            "actor": "consumer-B",
+            "event": "publish",
+            "pc": 1
+          }
+        ]
+      }
+    },
+    "queue-fixed": {
+      "full": {
+        "merged": 1,
+        "por": false,
+        "program": "queue-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 9,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 9,
+        "witness": []
+      },
+      "reduced": {
+        "merged": 1,
+        "por": true,
+        "program": "queue-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 9,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 9,
+        "witness": []
+      }
+    },
+    "split-bad": {
+      "full": {
+        "merged": 1,
+        "por": false,
+        "program": "split-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 6,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 6,
+        "witness": [
+          {
+            "actor": "network",
+            "event": "partition",
+            "pc": 0
+          },
+          {
+            "actor": "network",
+            "event": "promote",
+            "pc": 1
+          },
+          {
+            "actor": "new leader",
+            "event": "accept",
+            "pc": 0
+          },
+          {
+            "actor": "old leader",
+            "event": "accept after split",
+            "pc": 0
+          }
+        ]
+      },
+      "reduced": {
+        "merged": 1,
+        "por": true,
+        "program": "split-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 6,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 6,
+        "witness": [
+          {
+            "actor": "network",
+            "event": "partition",
+            "pc": 0
+          },
+          {
+            "actor": "network",
+            "event": "promote",
+            "pc": 1
+          },
+          {
+            "actor": "new leader",
+            "event": "accept",
+            "pc": 0
+          },
+          {
+            "actor": "old leader",
+            "event": "accept after split",
+            "pc": 0
+          }
+        ]
+      }
+    },
+    "split-fixed": {
+      "full": {
+        "merged": 1,
+        "por": false,
+        "program": "split-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 6,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 6,
+        "witness": []
+      },
+      "reduced": {
+        "merged": 1,
+        "por": true,
+        "program": "split-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 6,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 6,
+        "witness": []
+      }
+    },
+    "two-phase-bad": {
+      "full": {
+        "merged": 1,
+        "por": false,
+        "program": "two-phase-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 7,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 0,
+        "transitions": 7,
+        "witness": [
+          {
+            "actor": "coordinator",
+            "event": "both prepared",
+            "pc": 0
+          },
+          {
+            "actor": "coordinator",
+            "event": "commit decision",
+            "pc": 1
+          },
+          {
+            "actor": "participant-B",
+            "event": "timeout",
+            "pc": 0
+          }
+        ]
+      },
+      "reduced": {
+        "merged": 1,
+        "por": true,
+        "program": "two-phase-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 7,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 0,
+        "transitions": 7,
+        "witness": [
+          {
+            "actor": "coordinator",
+            "event": "both prepared",
+            "pc": 0
+          },
+          {
+            "actor": "coordinator",
+            "event": "commit decision",
+            "pc": 1
+          },
+          {
+            "actor": "participant-B",
+            "event": "timeout",
+            "pc": 0
+          }
+        ]
+      }
+    },
+    "two-phase-fixed": {
+      "full": {
+        "merged": 2,
+        "por": false,
+        "program": "two-phase-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 7,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 8,
+        "witness": []
+      },
+      "reduced": {
+        "merged": 2,
+        "por": true,
+        "program": "two-phase-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 7,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 1,
+        "transitions": 8,
+        "witness": []
+      }
+    },
+    "write-skew-bad": {
+      "full": {
+        "merged": 2,
+        "por": false,
+        "program": "write-skew-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 13,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 14,
+        "witness": [
+          {
+            "actor": "A",
+            "event": "take snapshot",
+            "pc": 0
+          },
+          {
+            "actor": "B",
+            "event": "take snapshot",
+            "pc": 0
+          },
+          {
+            "actor": "A",
+            "event": "go off call",
+            "pc": 1
+          },
+          {
+            "actor": "B",
+            "event": "go off call",
+            "pc": 1
+          }
+        ]
+      },
+      "reduced": {
+        "merged": 2,
+        "por": true,
+        "program": "write-skew-bad",
+        "pruned": 0,
+        "reason": "forbidden[0]",
+        "states": 13,
+        "status": "violation",
+        "strategy": "bfs",
+        "terminals": 2,
+        "transitions": 14,
+        "witness": [
+          {
+            "actor": "A",
+            "event": "take snapshot",
+            "pc": 0
+          },
+          {
+            "actor": "B",
+            "event": "take snapshot",
+            "pc": 0
+          },
+          {
+            "actor": "A",
+            "event": "go off call",
+            "pc": 1
+          },
+          {
+            "actor": "B",
+            "event": "go off call",
+            "pc": 1
+          }
+        ]
+      }
+    },
+    "write-skew-fixed": {
+      "full": {
+        "merged": 1,
+        "por": false,
+        "program": "write-skew-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 14,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 4,
+        "transitions": 14,
+        "witness": []
+      },
+      "reduced": {
+        "merged": 1,
+        "por": true,
+        "program": "write-skew-fixed",
+        "pruned": 0,
+        "reason": "finite state space exhausted",
+        "states": 14,
+        "status": "safe",
+        "strategy": "bfs",
+        "terminals": 4,
+        "transitions": 14,
+        "witness": []
+      }
+    }
+  },
+  "totals": {
+    "checks": 864,
+    "pruned_edges": 858,
+    "safe": 46,
+    "violation": 170
+  }
+}

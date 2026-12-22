@@ -1,0 +1,57 @@
+{
+  "name": "lease-fencing-fixed",
+  "initial": {
+    "epoch": 0,
+    "output": 0,
+    "done": 0
+  },
+  "processes": {
+    "slow": [
+      {
+        "name": "get token",
+        "set": {
+          "epoch": 1
+        },
+        "when": {},
+        "wait": {}
+      },
+      {
+        "name": "late write",
+        "set": {
+          "output": 1
+        },
+        "when": {
+          "epoch": 1
+        },
+        "wait": {}
+      }
+    ],
+    "fast": [
+      {
+        "name": "expire and renew",
+        "set": {
+          "epoch": 2
+        },
+        "when": {},
+        "wait": {
+          "epoch": 1
+        }
+      },
+      {
+        "name": "write",
+        "set": {
+          "output": 2,
+          "done": 1
+        },
+        "when": {},
+        "wait": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "output": 1,
+      "done": 1
+    }
+  ]
+}

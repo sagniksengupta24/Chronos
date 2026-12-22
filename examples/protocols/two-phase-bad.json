@@ -1,0 +1,56 @@
+{
+  "name": "two-phase-bad",
+  "initial": {
+    "prepared": 0,
+    "A": 0,
+    "B": 0,
+    "decision": 0
+  },
+  "processes": {
+    "coordinator": [
+      {
+        "name": "both prepared",
+        "set": {
+          "prepared": 1
+        }
+      },
+      {
+        "name": "commit decision",
+        "set": {
+          "decision": 1,
+          "A": 1
+        }
+      },
+      {
+        "name": "deliver commit",
+        "set": {
+          "B": 1
+        },
+        "when": {
+          "B": 0
+        }
+      }
+    ],
+    "participant-B": [
+      {
+        "name": "timeout",
+        "set": {
+          "B": 2
+        },
+        "wait": {
+          "prepared": 1
+        },
+        "when": {
+          "B": 0
+        }
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "A": 1,
+      "B": 2
+    }
+  ],
+  "finish": {}
+}

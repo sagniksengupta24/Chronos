@@ -1,0 +1,52 @@
+{
+  "name": "increment-fixed",
+  "initial": {
+    "counter": 0,
+    "a": 0,
+    "b": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "read",
+        "set": {
+          "a": "counter"
+        }
+      },
+      {
+        "name": "increment",
+        "set": {},
+        "add": {
+          "counter": 1
+        }
+      },
+      {
+        "name": "publish",
+        "set": {}
+      }
+    ],
+    "b": [
+      {
+        "name": "read",
+        "set": {
+          "b": "counter"
+        }
+      },
+      {
+        "name": "increment",
+        "set": {},
+        "add": {
+          "counter": 1
+        }
+      },
+      {
+        "name": "publish",
+        "set": {}
+      }
+    ]
+  },
+  "forbidden": [],
+  "finish": {
+    "counter": 2
+  }
+}

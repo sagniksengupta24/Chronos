@@ -1,0 +1,7 @@
+target
+**/target
+runs
+.git
+.env
+.venv
+**/__pycache__

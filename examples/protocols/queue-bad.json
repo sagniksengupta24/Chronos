@@ -1,0 +1,50 @@
+{
+  "name": "queue-bad",
+  "initial": {
+    "lease": 0,
+    "first": 0,
+    "second": 0
+  },
+  "processes": {
+    "consumer-A": [
+      {
+        "name": "lease",
+        "set": {
+          "lease": 1
+        }
+      },
+      {
+        "name": "publish",
+        "set": {
+          "first": 1
+        },
+        "when": {}
+      }
+    ],
+    "consumer-B": [
+      {
+        "name": "redeliver",
+        "set": {
+          "lease": 2
+        },
+        "wait": {
+          "lease": 1
+        }
+      },
+      {
+        "name": "publish",
+        "set": {
+          "second": 1
+        },
+        "when": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "first": 1,
+      "second": 1
+    }
+  ],
+  "finish": {}
+}

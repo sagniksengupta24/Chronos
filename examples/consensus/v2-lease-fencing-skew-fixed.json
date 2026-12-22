@@ -1,0 +1,75 @@
+{
+  "name": "v2-lease-fencing-skew-fixed",
+  "initial": {
+    "clockA": 0,
+    "clockB": 0,
+    "leaseToken": 0,
+    "storageFence": 0,
+    "skew": 0,
+    "out": 0,
+    "doneB": 0
+  },
+  "processes": {
+    "stale_writer": [
+      {
+        "name": "acquire_lease_t1",
+        "set": {
+          "leaseToken": 1,
+          "storageFence": 1,
+          "clockA": 1
+        },
+        "when": {},
+        "wait": {}
+      },
+      {
+        "name": "gc_pause_clock_skew",
+        "set": {
+          "skew": 1
+        },
+        "when": {},
+        "wait": {}
+      },
+      {
+        "name": "stale_write_A",
+        "set": {
+          "out": 1
+        },
+        "when": {
+          "storageFence": 1
+        },
+        "wait": {}
+      }
+    ],
+    "new_owner": [
+      {
+        "name": "observe_expiry_renew_t2",
+        "set": {
+          "leaseToken": 2,
+          "storageFence": 2,
+          "clockB": 2
+        },
+        "when": {},
+        "wait": {
+          "leaseToken": 1
+        }
+      },
+      {
+        "name": "fenced_write_B",
+        "set": {
+          "out": 2,
+          "doneB": 1
+        },
+        "when": {
+          "storageFence": 2
+        },
+        "wait": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "out": 1,
+      "doneB": 1
+    }
+  ]
+}

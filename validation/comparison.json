@@ -1,0 +1,54 @@
+[
+  {
+    "atomic": false,
+    "case": "two-client increment",
+    "chronos": "violation",
+    "chronos_visited": 22,
+    "stateright_found_violation": true,
+    "stateright_visited": 22
+  },
+  {
+    "case": "lost reply then duplicate request",
+    "chronos": 1,
+    "durable": false,
+    "process_kill_sqlite": null,
+    "reboot": false,
+    "tokio_loopback_sqlite": 1,
+    "turmoil_tcp": 1
+  },
+  {
+    "case": "lost reply then duplicate request",
+    "chronos": 2,
+    "durable": false,
+    "process_kill_sqlite": 2,
+    "reboot": true,
+    "tokio_loopback_sqlite": 2,
+    "turmoil_tcp": 2
+  },
+  {
+    "atomic": true,
+    "case": "two-client increment",
+    "chronos": "safe",
+    "chronos_visited": 28,
+    "stateright_found_violation": false,
+    "stateright_visited": 28
+  },
+  {
+    "case": "lost reply then duplicate request",
+    "chronos": 1,
+    "durable": true,
+    "process_kill_sqlite": null,
+    "reboot": false,
+    "tokio_loopback_sqlite": 1,
+    "turmoil_tcp": 1
+  },
+  {
+    "case": "lost reply then duplicate request",
+    "chronos": 1,
+    "durable": true,
+    "process_kill_sqlite": 1,
+    "reboot": true,
+    "tokio_loopback_sqlite": 1,
+    "turmoil_tcp": 1
+  }
+]

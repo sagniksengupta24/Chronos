@@ -1,0 +1,293 @@
+{
+  "consensus": {
+    "lease-fencing-bad": {
+      "merged": 1,
+      "por": false,
+      "program": "lease-fencing-bad",
+      "pruned": 0,
+      "reason": "forbidden[0]",
+      "states": 8,
+      "status": "violation",
+      "strategy": "bfs",
+      "terminals": 1,
+      "transitions": 8,
+      "witness": [
+        {
+          "actor": "slow",
+          "event": "get token",
+          "pc": 0
+        },
+        {
+          "actor": "fast",
+          "event": "expire and renew",
+          "pc": 0
+        },
+        {
+          "actor": "fast",
+          "event": "write",
+          "pc": 1
+        },
+        {
+          "actor": "slow",
+          "event": "late write",
+          "pc": 1
+        }
+      ]
+    },
+    "lease-fencing-fixed": {
+      "merged": 2,
+      "por": false,
+      "program": "lease-fencing-fixed",
+      "pruned": 0,
+      "reason": "finite state space exhausted",
+      "states": 8,
+      "status": "safe",
+      "strategy": "bfs",
+      "terminals": 1,
+      "transitions": 9,
+      "witness": []
+    },
+    "paxos-slot-bad": {
+      "merged": 953,
+      "por": false,
+      "program": "paxos-slot-bad",
+      "pruned": 0,
+      "reason": "forbidden[0]",
+      "states": 1284,
+      "status": "violation",
+      "strategy": "bfs",
+      "terminals": 0,
+      "transitions": 2236,
+      "witness": [
+        {
+          "actor": "A",
+          "event": "prepare 0",
+          "pc": 0
+        },
+        {
+          "actor": "A",
+          "event": "prepare 1",
+          "pc": 1
+        },
+        {
+          "actor": "A",
+          "event": "prepare 2",
+          "pc": 2
+        },
+        {
+          "actor": "A",
+          "event": "prepare quorum 01",
+          "pc": 3
+        },
+        {
+          "actor": "A",
+          "event": "prepare quorum 02",
+          "pc": 4
+        },
+        {
+          "actor": "A",
+          "event": "prepare quorum 12",
+          "pc": 5
+        },
+        {
+          "actor": "A",
+          "event": "accept 0",
+          "pc": 6
+        },
+        {
+          "actor": "A",
+          "event": "accept 1",
+          "pc": 7
+        },
+        {
+          "actor": "A",
+          "event": "accept 2",
+          "pc": 8
+        },
+        {
+          "actor": "A",
+          "event": "learn 01",
+          "pc": 9
+        },
+        {
+          "actor": "B",
+          "event": "prepare 0",
+          "pc": 0
+        },
+        {
+          "actor": "B",
+          "event": "prepare 1",
+          "pc": 1
+        },
+        {
+          "actor": "B",
+          "event": "prepare 2",
+          "pc": 2
+        },
+        {
+          "actor": "B",
+          "event": "prepare quorum 01",
+          "pc": 3
+        },
+        {
+          "actor": "B",
+          "event": "prepare quorum 02",
+          "pc": 4
+        },
+        {
+          "actor": "B",
+          "event": "prepare quorum 12",
+          "pc": 5
+        },
+        {
+          "actor": "B",
+          "event": "accept 0",
+          "pc": 6
+        },
+        {
+          "actor": "B",
+          "event": "accept 1",
+          "pc": 7
+        },
+        {
+          "actor": "B",
+          "event": "accept 2",
+          "pc": 8
+        },
+        {
+          "actor": "B",
+          "event": "learn 01",
+          "pc": 9
+        }
+      ]
+    },
+    "paxos-slot-fixed": {
+      "merged": 1340,
+      "por": false,
+      "program": "paxos-slot-fixed",
+      "pruned": 0,
+      "reason": "finite state space exhausted",
+      "states": 1707,
+      "status": "safe",
+      "strategy": "bfs",
+      "terminals": 19,
+      "transitions": 3046,
+      "witness": []
+    },
+    "raft-election-bad": {
+      "merged": 18,
+      "por": false,
+      "program": "raft-election-bad",
+      "pruned": 0,
+      "reason": "forbidden[0]",
+      "states": 44,
+      "status": "violation",
+      "strategy": "bfs",
+      "terminals": 2,
+      "transitions": 61,
+      "witness": [
+        {
+          "actor": "A",
+          "event": "request vote at C",
+          "pc": 0
+        },
+        {
+          "actor": "A",
+          "event": "count majority",
+          "pc": 1
+        },
+        {
+          "actor": "C",
+          "event": "recover",
+          "pc": 0
+        },
+        {
+          "actor": "B",
+          "event": "request vote at C",
+          "pc": 0
+        },
+        {
+          "actor": "B",
+          "event": "count majority",
+          "pc": 1
+        }
+      ]
+    },
+    "raft-election-fixed": {
+      "merged": 20,
+      "por": false,
+      "program": "raft-election-fixed",
+      "pruned": 0,
+      "reason": "finite state space exhausted",
+      "states": 26,
+      "status": "safe",
+      "strategy": "bfs",
+      "terminals": 2,
+      "transitions": 45,
+      "witness": []
+    },
+    "two-phase-recovery-bad": {
+      "merged": 15,
+      "por": false,
+      "program": "two-phase-recovery-bad",
+      "pruned": 0,
+      "reason": "forbidden[0]",
+      "states": 25,
+      "status": "violation",
+      "strategy": "bfs",
+      "terminals": 0,
+      "transitions": 39,
+      "witness": [
+        {
+          "actor": "A",
+          "event": "prepare",
+          "pc": 0
+        },
+        {
+          "actor": "B",
+          "event": "prepare",
+          "pc": 0
+        },
+        {
+          "actor": "coordinator",
+          "event": "log commit",
+          "pc": 0
+        },
+        {
+          "actor": "A",
+          "event": "apply decision",
+          "pc": 1
+        },
+        {
+          "actor": "B",
+          "event": "apply decision",
+          "pc": 1
+        },
+        {
+          "actor": "coordinator",
+          "event": "stop",
+          "pc": 1
+        },
+        {
+          "actor": "A",
+          "event": "recover after coordinator loss",
+          "pc": 2
+        }
+      ]
+    },
+    "two-phase-recovery-fixed": {
+      "merged": 17,
+      "por": false,
+      "program": "two-phase-recovery-fixed",
+      "pruned": 0,
+      "reason": "finite state space exhausted",
+      "states": 22,
+      "status": "safe",
+      "strategy": "bfs",
+      "terminals": 1,
+      "transitions": 38,
+      "witness": []
+    }
+  },
+  "history_checks": 81
+}

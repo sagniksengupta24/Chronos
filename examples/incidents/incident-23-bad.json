@@ -1,0 +1,51 @@
+{
+  "name": "incident-23-bad",
+  "initial": {
+    "ack": 0,
+    "done": 0,
+    "hint": 0,
+    "home": 0,
+    "value": 0
+  },
+  "processes": {
+    "a": [
+      {
+        "name": "fallback write",
+        "set": {
+          "hint": 1,
+          "ack": 1
+        },
+        "wait": {},
+        "when": {}
+      },
+      {
+        "name": "handoff",
+        "set": {
+          "home": "hint"
+        },
+        "wait": {},
+        "when": {}
+      }
+    ],
+    "b": [
+      {
+        "name": "quorum read",
+        "set": {
+          "value": "home",
+          "done": 1
+        },
+        "wait": {
+          "ack": 1
+        },
+        "when": {}
+      }
+    ]
+  },
+  "forbidden": [
+    {
+      "done": 1,
+      "value": 0
+    }
+  ],
+  "finish": {}
+}
