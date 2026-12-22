@@ -2,58 +2,143 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
 <title>ChronosBench · Release evidence</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#1c2924;font:16px/1.5 system-ui,sans-serif}
-main{max-width:1120px;margin:auto;padding:30px 4vw 66px}header,nav,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-header{padding-bottom:18px;border-bottom:1px solid #d8ded3}header b{font-size:22px;letter-spacing:-1px}header b:before{content:'◴';color:#eb5623;font-size:26px;margin-right:8px}
-nav{justify-content:flex-start;margin:20px 0 12px}small,code,output{font:13px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}small{color:#58645c}
-h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.047em;font-size:clamp(40px,6vw,74px);line-height:1.03;margin:45px 0 14px}
-h2{letter-spacing:-.04em;margin:4px 0 12px;font-size:23px}p{max-width:760px;color:#49574f;margin:12px 0 20px}
-section{border:1px solid #ddded5;background:#fffefa;border-radius:20px;padding:clamp(16px,3vw,32px);margin:16px 0}
-button,select{cursor:pointer;font:inherit;border:1px solid #dcded5;border-radius:9px;padding:9px 13px;background:#fffefa;color:inherit;max-width:100%}
-[aria-pressed=true]{color:#fffefa;background:#174e3b}input{width:100%;accent-color:#1f5b42}button:hover{border-color:#194937}
-.count{font-size:30px;font-weight:600;letter-spacing:-1px}#bars>div{margin:21px 0 6px;display:flex;height:17px;background:#e4e3da;border-radius:6px;overflow:hidden}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1160px,90%);margin:0 auto}
+button,select,input{cursor:pointer;font:inherit;color:inherit;max-width:100%;accent-color:#ff794b}
+button,select{background:#fffefa;border:1px solid var(--line);padding:8px 16px}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+small,code,output,pre,.kicker{font:13px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+small,p{color:var(--muted)}
+p{margin:9px 0 16px;max-width:74ch}
+h1{font-size:clamp(42px,4.9vw,72px);margin:17px 0}
+h2{letter-spacing:-.032em;font-size:clamp(22px,2vw,30px);margin:0}
+
+:root{--paper:#f8f7f0;--ink:#112f26;--muted:#465f54;--line:#d6ddd2;--hot:#ff794b;--panel:#fffefa}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{padding:16px 0;border-bottom:1px solid #cdd5c9;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-size:14px;font-weight:600}
+header .brand{font-weight:760;font-size:25px;letter-spacing:-1.3px}
+header .brand span{font-weight:450;letter-spacing:-.6px;color:var(--muted);margin-left:-4px}
+header .cross{background:var(--ink);color:white;border-radius:30px;padding:0 19px;min-height:44px}
+header .cross:hover,button.dark:hover{background:#265744}
+header .mark{border:0}
+.mark {width:30px;height:30px;background:conic-gradient(from 50deg,transparent 0 38deg,#f55c28 38deg);border-radius:50%;position:relative;display:inline-block;transform:rotate(-20deg)}
+.mark:before {content:"";position:absolute;inset:7px;border-radius:50%;background:var(--paper)}
+.mark:after {content:"";position:absolute;width:9px;height:5px;background:#f55c28;right:0;top:9px;transform:rotate(-20deg)}
+.marker,.outcome {position:absolute}
+.marker {top:9%;left:20%;transform:translateX(-50%);text-align:center;color:#ffac85;font-size:11px}
+.marker small {display:block;font-size:11px;color:#c2d6cc;text-transform:none;margin-top:3px}
+h1{font-weight:680;letter-spacing:-.045em;line-height:1.04}
+h1 em{color:#ce4822;font:italic 1.07em/1 Georgia,serif;letter-spacing:-.045em}
+:focus-visible{outline:3px solid #ed692f;outline-offset:3px}
+button,select{min-height:44px;border-radius:11px}
+nav.tabs,.tabs{display:flex;background:#e7eae0;border-radius:28px;padding:4px;gap:3px;width:max-content;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:24px;padding:7px 17px;font-size:14px;font-weight:600;min-height:38px;color:#41564d}
+.tabs button:hover{background:#ffffff9c}
+.tabs button[aria-pressed=true],.tabs button.on{background:#112f26;color:#fff}
+@media(max-width:620px){
+ header{padding:12px 0;gap:8px}
+ header .brand{font-size:20px;gap:6px}
+ header .mark{scale:.83}
+ header .cross{font-size:13px;padding:0 12px}
+ nav.tabs{width:100%;flex-wrap:nowrap}
+ nav.tabs button{padding:6px 4px;font-size:13px;flex:auto;min-height:42px}
+}
+@media(max-width:380px){header .brand{font-size:18px}header .cross{padding:0 9px;font-size:12px}}
+
+nav.tabs{margin:25px 0}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:6%;margin:36px 0 40px}
+.hero p{font-size:17px;margin:0}
+.kicker{font-weight:650;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.kicker:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f55c28;margin-right:10px}
+.explorer{min-width:0;background:radial-gradient(#ffffff14 .85px,transparent 1px) center/15px 15px,#102e26;color:#fffefa;border-radius:20px;padding:22px 5%;box-shadow:0 20px 35px -24px #16332260}
+.explorer small{color:#cde1d5;display:block;font-size:12px}
+#all{color:#fffefa;background:#ffffff0d;border:1px solid #ffffff4f;border-radius:26px;font-size:14px;font-weight:600}
+#all:hover{background:#ffffff23}
+#rate{color:#ffab84;font-size:clamp(36px,4vw,52px);line-height:1.1;letter-spacing:-.04em}
+#spark{width:100%;height:95px;display:block;margin-top:10px;cursor:crosshair;border-bottom:1px solid #ffffff55}
+#seek{width:100%;height:32px;margin:0}
+#seed{color:#a0ebc2}
+section{border:1px solid var(--line);background:#fffefa;border-radius:20px;padding:clamp(18px,2.5vw,32px);margin:18px 0}
+#bars>div{display:flex;height:16px;background:#e4e3da;border-radius:5px;overflow:hidden;margin:8px 0}
+#bars b{display:flex;justify-content:space-between;gap:3px;flex-wrap:wrap;margin-top:20px}
+#bars b span{font:13px/1.6 ui-monospace,monospace;color:#216347}
+#bars small{display:block;font-size:14px}
 .pass{background:#27795a}.bad{background:#f26332}.unresolved{background:#daa72f}
-#bars span{display:block}#bars small{display:block;margin-bottom:14px}
-#spark{width:100%;display:block;margin:12px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;border-radius:12px;background:#eff1e8;font:13px/1.6 monospace}
-li{margin-bottom:8px}label{font-weight:600}footer{margin-top:30px}
-@media(max-width:550px){nav{gap:4px}button{font-size:14px;padding:8px}section{border-radius:12px}header small{font-size:12px}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:550}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+pre{white-space:pre-wrap;padding:16px;border-radius:12px;background:#102e26;color:#b5efcd}
+#hash{background:#f0f2e9;color:#40584d;margin-bottom:0}
+li{margin-bottom:8px;padding:8px 12px;background:#f3f4ed;border-radius:8px}
+li::marker{font:13px monospace;color:#b03a14}
+#result{font-weight:600}
+#live p,#comparison p{border-top:1px solid var(--line);padding:14px 0;margin:0}
+footer{padding:18px 0 40px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:22px;margin:24px 0}.hero p{font-size:16px}h1 br{display:none}}
+@media(max-width:620px){main{width:92%}nav.tabs{margin:16px 0}nav.tabs button{font-size:12px}#bars small{font-size:12px}
+ .legend{font-size:12px;gap:9px}#spark{height:70px}.explorer{padding:16px}.explorer .kicker{font-size:10px}
+ h1{margin:12px 0}#all{padding:6px 11px}}
 </style>
-<main><header><b>ChronosBench</b><small>0.3.0 / LOCAL EVIDENCE</small></header>
-<h1>When a retry writes twice.</h1><p>Replay the same faults against three checkout configurations. A durable request key prevents the second debit. One extra retry restores confirmation in the tested outage windows.</p>
-<nav><button id="tab0" aria-pressed="true">Campaign</button><button id="tab1" aria-pressed="false">Protocol traces</button><button id="tab2" aria-pressed="false">Comparisons</button></nav>
-<article id="page0"><section>
-<div class="row"><h2 id="runs">1,000,000 plans per configuration</h2><button id="all">All batches</button></div>
+<main><header><a class="brand" href="./" aria-label="Chronos home"><i class="mark"></i>Chronos <span>Bench</span></a>
+<a class="cross" href="./Chronos-Studio.html">Open Studio ↗</a></header>
+<nav class="tabs" aria-label="Benchmark views"><button id="tab0" aria-pressed="true">Campaign</button><button id="tab1" aria-pressed="false">Protocol traces</button><button id="tab2" aria-pressed="false">Comparisons</button></nav>
+<article id="page0">
+<div class="hero">
+<div><div class="kicker">Checkout benchmark</div>
+<h1>One million trials. <br><em>Three policies.</em></h1>
+<p>Each policy faces the same faults. A durable key prevents duplicate debits. A fourth attempt confirms the remaining requests within the tested outage windows.</p></div>
+<div class="explorer">
+<div class="row"><label class="kicker" for="seek">In-memory violations</label><button id="all">All batches</button></div>
+<div class="row"><strong id="rate"></strong><output id="seed" for="seek"></output></div>
+<svg viewBox="0 0 1000 105" preserveAspectRatio="none" id="spark" role="img" aria-label="In-memory violations per batch of 1,000 trials"></svg>
+<input type="range" min="-1" max="999" id="seek" value="-1" aria-label="Inspect batch">
+<small>Each column represents 1,000 trials. Select a column or move the slider to compare policies for that batch.</small>
+</div></div>
+<section><div class="row"><h2 id="runs"></h2><div class="legend"><span><i class="pass"></i>Confirmed</span><span><i class="bad"></i>Duplicate</span><span><i class="unresolved"></i>Unresolved</span></div></div>
 <div id="bars"></div>
-<p>Green shows confirmed results, orange shows duplicate debits and gold marks unresolved runs. Separate batches can contain overlapping plans.</p>
-<div class="row"><label for="seek">Inspect a batch</label><output id="seed">All 1,000 batches</output></div>
-<svg viewBox="0 0 1000 105" id="spark" role="img" aria-label="Volatile duplicate counts by batch"></svg>
-<input type="range" min="0" max="999" id="seek" value="0"><small>Each column shows the number of volatile violations in 1,000 trials. Move the slider to inspect a batch.</small>
 <pre id="hash"></pre></section>
 <section><h2>Reproduce the campaign</h2><pre>python3 tools/qualify.py
-python3 tools/stress.py</pre><p>The search adapts to changes in observed behavior. These frequencies describe the generated tests and cannot estimate production risk. The checkout service is a synthetic model with a 180 ms horizon.</p></section></article>
-<article id="page1" hidden><section><div class="row"><h2>Bounded protocols</h2><select id="case" aria-label="Choose a protocol"></select></div>
+python3 tools/stress.py</pre><p>Batches can contain overlapping plans. The search adapts to changes in observed behavior. These frequencies describe the generated tests and cannot estimate production risk. The checkout service is a synthetic model with a 180 ms horizon.</p></section></article>
+<article id="page1" hidden><h1>Protocol <em>traces.</em></h1><section><div class="row"><h2>Bounded protocols</h2><select id="case" aria-label="Choose a protocol"></select></div>
 <p id="result"></p><ol id="steps"></ol><pre id="run"></pre><p>These programs model a specific election, ballot, recovery or lease scenario. A safe verdict applies to the finite program and its checked property.</p></section></article>
-<article id="page2" hidden><section><h2>Live duplicate delivery</h2><p>Eight distinct keys travel in two waves. Each transport receives 16 operations. The raw control allows duplicate writes. The protected service should store eight keys.</p><div id="live"></div></section>
+<article id="page2" hidden><h1>Service <em>comparisons.</em></h1><section><h2>Live duplicate delivery</h2><p>Eight distinct keys travel in two waves. Each transport receives 16 operations. The raw control allows duplicate writes. The protected service should store eight keys.</p><div id="live"></div></section>
 <section><h2>Independent checks</h2><div id="comparison"></div><p>Each comparison uses a small matched workload. Results describe verdict agreement only. See VALIDATION.md for limitations.</p></section></article>
 <footer><small>CHRONOS / REPRODUCIBLE SYSTEMS LAB</small></footer></main>
 <script>
+if(location.protocol==='file:'){
+ document.querySelector('header .cross').remove();
+ document.querySelector('header .brand').removeAttribute('href');
+}
+
 const d=/*RECORDS*/null,$=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US');
 for(let i=0;i<3;i++)$('tab'+i).onclick=()=>{for(let j=0;j<3;j++){$('page'+j).hidden=i!==j;$('tab'+j).setAttribute('aria-pressed',String(i===j))}};
 function line(el,txt){const n=document.createElement('p');n.textContent=txt;el.append(n)}
 function draw(k){
  const records=k===null?d.series:[d.series[k]],sum=i=>records.reduce((n,r)=>n+r[i],0),total=records.length*1000;
  $('runs').textContent=fmt(total)+' trials per configuration';$('bars').replaceChildren();
- for(const [name,p,b,u] of [['Volatile · 3 attempts',sum(1),sum(2),sum(3)],['Durable · 3 attempts',sum(4),0,sum(5)],['Durable · 4 attempts',sum(6),0,0]]){
- const title=document.createElement('b');title.textContent=name;const bar=document.createElement('div');
+ for(const [name,p,b,u] of [['In memory · 3 attempts',sum(1),sum(2),sum(3)],['Durable · 3 attempts',sum(4),0,sum(5)],['Durable · 4 attempts',sum(6),0,0]]){
+ const title=document.createElement('b');title.textContent=name;
+ const percent=document.createElement('span');
+ percent.textContent=(100*p/total).toFixed(2)+'% confirmed';
+ title.append(percent);const bar=document.createElement('div');
  for(const [v,c] of [[p,'pass'],[b,'bad'],[u,'unresolved']]){let piece=document.createElement('span');piece.className=c;piece.style.width=(100*v/total)+'%';bar.append(piece)}
- const caption=document.createElement('small');caption.textContent=fmt(p)+' confirmed  /  '+fmt(b)+' violations  /  '+fmt(u)+' unresolved';$('bars').append(title,bar,caption)
+ const caption=document.createElement('small');caption.textContent=fmt(p)+' confirmed  /  '+fmt(b)+' duplicate  /  '+fmt(u)+' unresolved';$('bars').append(title,bar,caption)
  }
  $('seed').textContent=k===null?'All 1,000 batches':'Batch '+(k+1)+' · seed '+d.series[k][0];
  $('hash').textContent=k===null?'1,000 ordered batch digests verified':'BLAKE3 · '+d.series[k][7];
+ $('rate').textContent=(100*sum(2)/total).toFixed(2)+'%';
+ $('seek').setAttribute('aria-valuetext',$('seed').textContent);
  const a=d.series.map((r,i)=>'M'+i+' 105V'+(105-r[2]/10)).join('');
- $('spark').innerHTML='<path stroke="#e97a4d" d="'+a+'"/>'+(k===null?'':'<path stroke="#143e32" stroke-width="4" d="M'+k+' 0v105"/>')
+ $('spark').innerHTML='<path stroke="#ff9969" d="'+a+'"/>'+(k===null?'':'<path stroke="#fffefa" stroke-width="4" d="M'+k+' 0v105"/>')
 }
-$('seek').oninput=()=>draw(+$('seek').value);$('all').onclick=()=>draw(null);draw(null);
+$('seek').oninput=()=>draw(+$('seek').value<0?null:+$('seek').value);$('all').onclick=()=>{$('seek').value=-1;draw(null)};
+$('spark').onclick=e=>{
+ const bounds=$('spark').getBoundingClientRect();
+ $('seek').value=Math.floor(d.series.length*(e.clientX-bounds.left)/bounds.width);
+ draw(+$('seek').value)
+};
+draw(null);
 for(const key of Object.keys(d.cases))$('case').add(new Option(key,key));
 $('case').onchange=()=>{const k=$('case').value,r=d.cases[k];$('result').textContent=r.status.toUpperCase()+' · '+r.states+' states · '+r.reason;$('steps').replaceChildren();for(const e of r.witness){const n=document.createElement('li');n.textContent=e.actor+' / '+e.event;$('steps').append(n)}$('run').textContent='chronos explore examples/consensus/'+k+'.json'};$('case').onchange();
 for(const r of d.controls.filter(x=>x.mode==='raw'))line($('live'),r.service.replaceAll('_',' ')+'  ·  '+r.stored+' raw → '+d.controls.find(x=>x.mode==='durable'&&x.service===r.service).stored+' protected');

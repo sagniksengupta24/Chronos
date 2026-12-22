@@ -51,6 +51,7 @@ def main():
     (dest / "index.html").write_text(page)
     (dest / "site.js").write_text(script)
     (dest / ".nojekyll").touch()
+    shutil.copyfile(ROOT / "docs/media/chronos-studio.png", dest / "chronos-studio.png")
     for asset in [PAGES / "site.css", ROOT / "Chronos-Studio.html", ROOT / "ChronosBench.html"]:
         shutil.copyfile(asset, dest / asset.name)
 
